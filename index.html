@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosa Aí · Organização financeira para autônomos</title>
+<meta name="claude:search" content="Rascunho de site de portfólio com planilhas educativas de organização financeira para autônomos. Mostra seis planilhas e três estudos de caso inventados de perfil conservador. Página única em verde-petróleo e areia, com cartões e aviso educativo.">
+<meta name="description" content="Planilhas e estudos de caso educativos da Prosa Aí para quem trabalha por conta própria.">
+<style>
+:root{
+  --petroleo:#0F4C5C; --petroleo-escuro:#0A3540; --terracota:#A8532E; --areia:#F6EFE7; --areia-2:#EDE2D4;
+  --texto:#1E2A2E; --texto-2:#4A5A5F; --branco:#FFFFFF; --foco:#C8693F;
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px; --e8:64px;
+  --f-pequena:0.875rem; --f-corpo:1rem; --f-sub:1.25rem; --f-h2:1.625rem; --f-h1:2.125rem;
+  --raio:10px; --trans:180ms ease;
+}
+@media (min-width:768px){ :root{ --f-h2:2rem; --f-h1:3rem; } }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:var(--f-corpo);line-height:1.6;color:var(--texto);background:var(--areia)}
+a{color:var(--petroleo)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--e4)}
+header.top{background:var(--petroleo);color:var(--branco)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.marca{font-weight:700;font-size:var(--f-sub);letter-spacing:.2px;color:var(--branco);text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:none;gap:var(--e5)}
+nav a{color:var(--branco);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--e2);border-radius:6px;transition:background var(--trans)}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a:active{background:rgba(255,255,255,.2)}
+@media (min-width:768px){ nav ul{display:flex} }
+.hero{padding:var(--e7) 0 var(--e6)}
+.selo{display:inline-block;background:var(--areia-2);color:var(--petroleo-escuro);font-size:var(--f-pequena);font-weight:600;padding:var(--e1) var(--e3);border-radius:999px}
+h1{font-size:var(--f-h1);line-height:1.15;margin:var(--e4) 0 var(--e4);color:var(--petroleo-escuro);max-width:18ch}
+.hero p{font-size:var(--f-sub);color:var(--texto-2);max-width:56ch;margin:0}
+h2{font-size:var(--f-h2);line-height:1.2;color:var(--terracota);margin:0 0 var(--e2)}
+section{padding:var(--e6) 0}
+.intro{color:var(--texto-2);max-width:62ch;margin:0 0 var(--e5)}
+.grade{display:grid;gap:var(--e4);grid-template-columns:1fr}
+@media (min-width:640px){ .grade{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:960px){ .grade.tres{grid-template-columns:repeat(3,1fr)} }
+.cartao{background:var(--branco);border:1px solid var(--areia-2);border-radius:var(--raio);padding:var(--e5);display:flex;flex-direction:column;gap:var(--e3)}
+.cartao.destaque{border-top:4px solid var(--petroleo)}
+.cartao h3{margin:0;font-size:1.125rem;color:var(--petroleo-escuro)}
+.cartao p{margin:0;color:var(--texto-2)}
+.cartao ul{margin:0;padding-left:1.1em;color:var(--texto-2)}
+.etiqueta{font-size:var(--f-pequena);font-weight:600;color:var(--terracota);text-transform:uppercase;letter-spacing:.6px}
+.botao{display:inline-flex;align-items:center;text-decoration:none;margin-top:auto;align-self:flex-start;min-height:44px;padding:0 var(--e5);border-radius:8px;border:2px solid var(--petroleo);background:var(--petroleo);color:var(--branco);font:inherit;font-weight:600;cursor:pointer;transition:background var(--trans),color var(--trans)}
+.botao:hover{background:var(--petroleo-escuro)}
+.botao:active{transform:translateY(1px)}
+.botao:disabled,.botao[aria-disabled="true"]{background:transparent;color:var(--texto-2);border-color:var(--areia-2);cursor:not-allowed}
+.botao.carregando{opacity:.7;cursor:progress}
+.numero{font-size:1.75rem;font-weight:700;color:var(--petroleo)}
+.nota{font-size:var(--f-pequena);color:var(--texto-2)}
+.vazio{border:2px dashed var(--areia-2);border-radius:var(--raio);padding:var(--e5);color:var(--texto-2);text-align:center}
+.aviso{background:var(--areia-2);border-left:4px solid var(--terracota);padding:var(--e4) var(--e5);border-radius:6px;color:var(--texto)}
+footer{background:var(--petroleo-escuro);color:#E6EEF0;padding:var(--e6) 0;margin-top:var(--e6);font-size:var(--f-pequena)}
+footer p{margin:0 0 var(--e2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Prosa Aí</a>
+    <nav aria-label="Seções"><ul>
+      <li><a href="#ferramentas">Planilhas</a></li>
+      <li><a href="#casos">Estudos de caso</a></li>
+      <li><a href="#bastidores">Bastidores</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <span class="selo">Material educativo · dados fictícios</span>
+    <h1>Organização financeira para quem trabalha por conta própria</h1>
+    <p>Planilhas simples para separar o dinheiro do negócio do dinheiro de casa, prever o caixa, montar a reserva e cobrar o preço certo.</p>
+  </div>
+
+  <section id="ferramentas" aria-labelledby="t-ferramentas">
+    <div class="wrap">
+      <h2 id="t-ferramentas">Planilhas</h2>
+      <p class="intro">Arquivos para Excel ou Google Planilhas. Cada planilha vem com um exemplo de um negócio inventado, o Ateliê Exemplo, para você ver como fica preenchida antes de usar com os seus números.</p>
+      <div class="grade tres">
+        <article class="cartao destaque">
+          <span class="etiqueta">Comece por aqui</span>
+          <h3>Caixa do Autônomo</h3>
+          <p>Registra entradas e saídas, separa negócio e pessoal e mostra o lucro real do mês.</p>
+          <ul><li>Resumo do mês com alerta de gasto pessoal pago pelo negócio</li><li>Fluxo de caixa de 90 dias</li><li>Cálculo da reserva pessoal e do negócio</li></ul>
+          <a class="botao" href="planilhas/caixa-do-autonomo.xlsx" download>Baixar planilha (.xlsx)</a>
+        </article>
+        <article class="cartao destaque">
+          <span class="etiqueta">Preço</span>
+          <h3>Preço do Serviço</h3>
+          <p>Calcula o preço mínimo da hora a partir dos custos fixos, das horas vendáveis, dos impostos e da margem.</p>
+          <ul><li>Orçamento de um serviço com material</li><li>Mostra se o preço cobrado cobre os custos</li></ul>
+          <a class="botao" href="planilhas/preco-do-servico.xlsx" download>Baixar planilha (.xlsx)</a>
+        </article>
+        <article class="cartao destaque">
+          <span class="etiqueta">Clientes</span>
+          <h3>Clientes do Autônomo</h3>
+          <p>Organiza clientes por etapa, registra cada conversa e avisa quem está há muito tempo sem contato.</p>
+          <ul><li>Painel com próximos passos atrasados</li><li>Taxa de fechamento das propostas</li></ul>
+          <a class="botao" href="planilhas/clientes-do-autonomo.xlsx" download>Baixar planilha (.xlsx)</a>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Investimento conservador</span>
+          <h3>Estudos de Caso: perfil conservador</h3>
+          <p>Três situações inventadas sobre reserva, liquidez e inflação, com as premissas e as fontes à vista.</p>
+          <a class="botao" href="planilhas/estudos-de-caso-perfil-conservador.xlsx" download>Baixar planilha (.xlsx)</a>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Ferramenta em branco</span>
+          <h3>Modelo de Análise de Empresa</h3>
+          <p>Modelo vazio para organizar números de demonstrações financeiras e calcular indicadores. Sem conclusão e sem empresas reais.</p>
+          <a class="botao" href="planilhas/modelo-analise-de-empresa.xlsx" download>Baixar planilha (.xlsx)</a>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Estudo</span>
+          <h3>Diário de Estudos C-Pro I</h3>
+          <p>Temas do programa oficial da ANBIMA, revisões de 2 e 7 dias e registro de erros, sem questões de prova.</p>
+          <a class="botao" href="planilhas/diario-estudos-c-pro-i.xlsx" download>Baixar planilha (.xlsx)</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="casos" aria-labelledby="t-casos">
+    <div class="wrap">
+      <h2 id="t-casos">Estudos de caso educativos</h2>
+      <p class="intro">Pessoas e valores inventados. Contas com as taxas de dezembro de 2026, mantidas constantes no período, para mostrar o raciocínio. Não são recomendação de investimento.</p>
+      <div class="grade tres">
+        <article class="cartao">
+          <span class="etiqueta">Cliente X</span>
+          <h3>R$ 450 mil, liquidez total, ganhar da inflação</h3>
+          <p><span class="numero">6,3%</span> de ganho real em 12 meses no Tesouro Selic, contra 1,3% na poupança, depois do imposto.</p>
+          <p class="nota">Ensina: acima do limite do FGC numa só instituição, dividir o valor reduz o risco.</p>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Cliente Y</span>
+          <h3>Renda de R$ 5 mil por mês em 12 anos</h3>
+          <p><span class="numero">R$ 1,5 milhão</span> em valores de hoje, o que pede cerca de R$ 6 mil por mês com juro real de 5% ao ano.</p>
+          <p class="nota">Ensina: reserva primeiro, depois o longo prazo com Tesouro IPCA+, Prefixado e Selic.</p>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Cliente Z</span>
+          <h3>R$ 45 mil, ganhar da poupança sem perder liquidez</h3>
+          <p><span class="numero">R$ 2,4 mil</span> a mais que a poupança em 12 meses no Tesouro Selic, já descontado o imposto.</p>
+          <p class="nota">Ensina: o imposto pesa mais nos primeiros meses, mas com a Selic alta a poupança fica para trás.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="bastidores" aria-labelledby="t-bastidores">
+    <div class="wrap">
+      <h2 id="t-bastidores">Bastidores</h2>
+      <p class="intro">Como as planilhas e os agentes da Prosa Aí funcionam por dentro. Tudo roda em servidor próprio, com dados públicos e oficiais, e nenhuma chave fica escrita no código.</p>
+      <div class="grade">
+        <article class="cartao destaque">
+          <span class="etiqueta">Dados de mercado</span>
+          <h3>Atualização automática de juros e inflação</h3>
+          <p>Um fluxo no n8n roda em dias úteis, de manhã e à noite, e busca só fontes oficiais:</p>
+          <ul><li>Taxas e preços do Tesouro Direto (Tesouro Transparente)</li><li>Curva de juros da ANBIMA</li><li>Boletim Focus e séries de juros e inflação do Banco Central</li></ul>
+          <p>Antes de gravar na planilha, o fluxo confere datas e formatos. Ele também está preparado para avisar no WhatsApp quando uma fonte falha.</p>
+        </article>
+        <article class="cartao destaque">
+          <span class="etiqueta">Agente no WhatsApp</span>
+          <h3>Mentor de rotina com memória em planilha</h3>
+          <p>Mensagens agendadas de manhã e à noite, lembretes ao longo do dia e respostas da pessoa pelo próprio WhatsApp.</p>
+          <ul><li>A IA (Gemini) lê a resposta e escreve o retorno</li><li>Cada conversa fica registrada num diário em planilha</li><li>Os registros podem alimentar o painel da rotina</li></ul>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Segurança</span>
+          <h3>Cuidados que vêm junto de cada fluxo</h3>
+          <ul><li>Webhooks com senha no cabeçalho, onde o serviço permite</li><li>Chaves e senhas guardadas no cofre de credenciais do n8n, nunca no arquivo do fluxo</li><li>Fluxo de erro que avisa quando algo para</li></ul>
+        </article>
+        <article class="cartao">
+          <span class="etiqueta">Ferramentas</span>
+          <h3>Como está montado</h3>
+          <ul><li>n8n auto-hospedado, em contêiner Docker, gerenciado pelo Easypanel</li><li>Evolution API para o WhatsApp</li><li>Google Planilhas como base de dados leve</li><li>Gemini para ler e escrever textos</li><li>Sites estáticos, sem dependências, pensados para celular</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Aviso">
+    <div class="wrap">
+      <p class="aviso">Material educativo da Prosa Aí, com dados fictícios. Não é recomendação de investimento nem consultoria individual. Confira impostos e obrigações do seu caso com um contador.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Prosa Aí</strong> · tecnologia que cuida do mecânico para devolver tempo a quem trabalha.</p>
+    <p>Rentabilidade passada não garante rentabilidade futura. Taxas e regras mudam: confira sempre as fontes oficiais.</p>
+  </div>
+</footer>
+</body>
+</html>
