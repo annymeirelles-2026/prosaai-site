@@ -1,10 +1,10 @@
-import { ChevronDown, Download, Info, MessageCircle, RotateCcw } from 'lucide-react'
+import { ChevronDown, Download, Info, Mail, MessageCircle, RotateCcw } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
-import { config } from '../../config'
 import { useDiagnostico } from '../../contexto/Diagnostico'
 import { baixarCsv, montarCsv } from '../../lib/csv'
 import { numero, reais, tempo } from '../../lib/formatar'
-import { linkWhatsApp, mensagemDiagnostico } from '../../lib/whatsapp'
+import { contato } from '../../lib/contato'
+import { mensagemDiagnostico } from '../../lib/whatsapp'
 import { Botao, BotaoLink } from '../comum/Botao'
 import { Secao } from '../comum/Secao'
 import { CampoSuposicao } from './CampoSuposicao'
@@ -28,7 +28,7 @@ function CarregandoGrafico() {
 export function PainelRetorno() {
   const { entradas: e, suposicoes: s, resultado: r, mudarEntrada, mudarSuposicao, restaurarSuposicoes } = useDiagnostico()
   const [baixando, setBaixando] = useState(false)
-  const link = linkWhatsApp(config.whatsappNumero, mensagemDiagnostico(e, r))
+  const link = contato(mensagemDiagnostico(e, r))
 
   const exportar = () => {
     setBaixando(true)
@@ -68,14 +68,14 @@ export function PainelRetorno() {
           <div className="flex flex-wrap gap-3">
             <Botao variante="secundario" carregando={baixando} onClick={exportar} icone={<Download aria-hidden className="size-5" />}>Baixar diagnóstico (.csv)</Botao>
             {link ? (
-              <BotaoLink href={link} target="_blank" rel="noopener noreferrer" icone={<MessageCircle aria-hidden className="size-5" />}>
-                Enviar o resumo pelo WhatsApp<span className="sr-only"> (abre em outra aba)</span>
+              <BotaoLink href={link.href} target={link.canal === 'whatsapp' ? '_blank' : undefined} rel="noopener noreferrer" icone={link.canal === 'whatsapp' ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}>
+                {link.canal === 'whatsapp' ? 'Enviar o resumo pelo WhatsApp' : 'Enviar o resumo por e-mail'}
               </BotaoLink>
             ) : (
-              <Botao disabled icone={<MessageCircle aria-hidden className="size-5" />} title="O número de WhatsApp da Prosa Aí ainda não foi configurado">WhatsApp em breve</Botao>
+              <Botao disabled icone={<MessageCircle aria-hidden className="size-5" />}>Contato em breve</Botao>
             )}
           </div>
-          <p className="text-legenda text-grafite-suave">O arquivo é gerado no seu navegador. O botão do WhatsApp só abre uma mensagem pronta com os seus números, e você decide se envia.</p>
+          <p className="text-legenda text-grafite-suave">O arquivo é gerado no seu navegador. O botão de envio só abre uma mensagem pronta com os seus números, e você decide se envia.</p>
 
           {/* Suposições */}
           <details className="group rounded-cartao border border-borda bg-white shadow-[0_1px_2px_rgb(30_36_43/0.06)]">

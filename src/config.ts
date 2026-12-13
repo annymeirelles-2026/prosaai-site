@@ -33,10 +33,13 @@ export const config = {
    * Vazio: o ícone não aparece no rodapé.
    */
   redes: {
-    youtube: '',
-    instagram: '',
+    youtube: 'https://www.youtube.com/@prosaaibr',
+    instagram: 'https://www.instagram.com/prosa_ai/',
   },
 
-  /** E-mail de contato público (opcional). Vazio: não aparece. */
-  email: '',
+  /**
+   * E-mail de contato público. Enquanto não houver WhatsApp, os botões de contato abrem um e-mail
+   * para este endereço, já com a mensagem pronta. Vazio: não aparece.
+   */
+  email: 'prosa.ai26@gmail.com',
 } as const

@@ -28,9 +28,11 @@ describe('página completa', () => {
   it('diz que os números são estimativa', () => {
     expect(html).toContain('Não é promessa de resultado')
   })
-  it('sem número configurado, o WhatsApp aparece desativado', () => {
-    expect(html).toContain('WhatsApp em breve')
+  it('sem número de WhatsApp, os botões levam ao e-mail da marca e as redes aparecem', () => {
     expect(html).not.toContain('wa.me/')
+    expect(html).toContain('mailto:prosa.ai26@gmail.com')
+    expect(html).toContain('https://www.instagram.com/prosa_ai/')
+    expect(html).toContain('https://www.youtube.com/@prosaaibr')
   })
   it('não traz nome pessoal nem rastreadores', () => {
     expect(html).not.toMatch(/Anny|Meireles|Meirelles/i)

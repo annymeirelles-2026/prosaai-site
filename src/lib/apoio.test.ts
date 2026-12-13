@@ -58,3 +58,20 @@ describe('contraste da paleta (WCAG AA)', () => {
     expect(contraste(cores.terracota, cores.linho)).toBeGreaterThan(2.9)
   })
 })
+
+import { contato, emailValido } from './contato'
+
+describe('contato', () => {
+  it('usa o WhatsApp quando há número', () => {
+    expect(contato('oi', '5521900000000', 'a@b.com')?.canal).toBe('whatsapp')
+  })
+  it('sem número, abre e-mail com a mensagem pronta', () => {
+    const c = contato('Olá, tudo?', '', 'prosa.ai26@gmail.com')
+    expect(c?.canal).toBe('email')
+    expect(c?.href).toBe('mailto:prosa.ai26@gmail.com?subject=Contato%20pelo%20site%20da%20Prosa%20A%C3%AD&body=Ol%C3%A1%2C%20tudo%3F')
+  })
+  it('sem número e sem e-mail válido, não há contato', () => {
+    expect(contato('oi', '', '')).toBeNull()
+    expect(emailValido('a@b.com?bcc=x@y.com')).toBeNull()
+  })
+})

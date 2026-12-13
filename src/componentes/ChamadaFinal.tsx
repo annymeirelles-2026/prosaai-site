@@ -1,12 +1,12 @@
-import { MessageCircle } from 'lucide-react'
-import { config } from '../config'
+import { Mail, MessageCircle } from 'lucide-react'
 import { useDiagnostico } from '../contexto/Diagnostico'
-import { linkWhatsApp, MENSAGEM_PADRAO, mensagemDiagnostico } from '../lib/whatsapp'
+import { contato } from '../lib/contato'
+import { MENSAGEM_PADRAO, mensagemDiagnostico } from '../lib/whatsapp'
 import { Botao, BotaoLink } from './comum/Botao'
 
 export function ChamadaFinal() {
   const { entradas, resultado, usado } = useDiagnostico()
-  const link = linkWhatsApp(config.whatsappNumero, usado ? mensagemDiagnostico(entradas, resultado) : MENSAGEM_PADRAO)
+  const link = contato(usado ? mensagemDiagnostico(entradas, resultado) : MENSAGEM_PADRAO)
 
   return (
     <section id="conversar" aria-labelledby="conversar-titulo" className="escuro bg-petroleo py-20 text-linho md:py-28">
@@ -19,11 +19,11 @@ export function ChamadaFinal() {
           </p>
         </div>
         {link ? (
-          <BotaoLink href={link} target="_blank" rel="noopener noreferrer" icone={<MessageCircle aria-hidden className="size-5" />}>
-            Conversar no WhatsApp<span className="sr-only"> (abre em outra aba)</span>
+          <BotaoLink href={link.href} target={link.canal === 'whatsapp' ? '_blank' : undefined} rel="noopener noreferrer" icone={link.canal === 'whatsapp' ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}>
+            {link.canal === 'whatsapp' ? 'Conversar no WhatsApp' : 'Escrever para a Prosa Aí'}
           </BotaoLink>
         ) : (
-          <Botao disabled icone={<MessageCircle aria-hidden className="size-5" />}>WhatsApp em breve</Botao>
+          <Botao disabled icone={<MessageCircle aria-hidden className="size-5" />}>Contato em breve</Botao>
         )}
       </div>
     </section>

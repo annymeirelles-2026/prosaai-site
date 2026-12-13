@@ -10,7 +10,7 @@ const nuncaPede = [
 const site = [
   { icone: Cookie, titulo: 'Sem cookies e sem rastreadores', texto: 'Este site não usa ferramentas de análise, anúncios nem pixels de terceiros. As fontes ficam no próprio site.' },
   { icone: Lock, titulo: 'Nada do que você digita é guardado', texto: 'Os números do painel e das ferramentas ficam só nesta página. Ao fechar a aba, somem. Não existe formulário nem banco de dados por trás.' },
-  { icone: FileDown, titulo: 'O diagnóstico é seu', texto: 'O arquivo .csv é montado no seu navegador. O botão do WhatsApp só abre uma mensagem pronta, e quem decide enviar é você.' },
+  { icone: FileDown, titulo: 'O diagnóstico é seu', texto: 'O arquivo .csv é montado no seu navegador. Os botões de contato só abrem uma mensagem pronta, e quem decide enviar é você.' },
 ]
 
 export function Seguranca() {

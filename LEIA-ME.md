@@ -6,11 +6,11 @@ Página única em React + TypeScript + Vite + Tailwind CSS, com Framer Motion (a
 1. Instale o Node.js 22 (nodejs.org, versão LTS).
 2. Abra o terminal nesta pasta e rode `npm install` (uma vez só).
 3. `npm run dev` abre a página em http://localhost:5173 e atualiza sozinha quando você salva um arquivo.
-4. `npm test` roda os 33 testes (fórmulas do painel e das ferramentas financeiras, relatório de exemplo, CSV, WhatsApp, contraste das cores, página completa).
+4. `npm test` roda os 36 testes (fórmulas do painel e das ferramentas financeiras, relatório de exemplo, CSV, WhatsApp, contraste das cores, página completa).
 5. `npm run build` gera a pasta `dist`, que é o site pronto.
 
 ## O que você edita no dia a dia
-Só o arquivo `src/config.ts`: número do WhatsApp, vídeo de demonstração, redes (YouTube e Instagram), logo e e-mail.
+Só o arquivo `src/config.ts`: número do WhatsApp, vídeo de demonstração, redes (YouTube e Instagram), logo e e-mail. Sem número de WhatsApp, os botões de contato abrem um e-mail para o endereço configurado.
 
 ## Onde está cada coisa
 - `src/lib/calculos.ts`: todas as fórmulas do painel de retorno e os valores iniciais das suposições.
