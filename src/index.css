@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Paleta, fonte e escala. Os mesmos valores de cor estão em src/lib/paleta.ts. */
+@theme {
+  --color-areia: #F5EFE6;
+  --color-linho: #FAF7F2;
+  --color-petroleo: #1B4D4B;
+  --color-petroleo-escuro: #123533;
+  --color-noite: #0E2A29;
+  --color-petroleo-claro: #E3ECEA;
+  --color-terracota: #C87D55;
+  --color-terracota-texto: #9A5332;
+  --color-terracota-claro: #F3E1D6;
+  --color-grafite: #1E242B;
+  --color-grafite-suave: #4B535C;
+  --color-cinza-linha: #6B7177;
+  --color-borda: #E4DACB;
+  --color-borda-noite: #2C4A48;
+
+  --font-sans: "Schibsted Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala tipográfica: 14 / 17 / 20 / 24 / 32-44 / 40-76 */
+  --text-legenda: 0.875rem;
+  --text-corpo: 1.0625rem;
+  --text-destaque: 1.25rem;
+  --text-titulo-3: 1.5rem;
+  --text-titulo-2: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-titulo-1: clamp(2.4rem, 1.3rem + 3.4vw, 4rem);
+
+  --radius-cartao: 18px;
+  --radius-peca: 10px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--color-linho);
+    color: var(--color-grafite);
+    font-family: var(--font-sans);
+    font-size: var(--text-corpo);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3 { line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-terracota); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-terracota-claro); color: var(--color-grafite); }
+}
+
+/* Controle deslizante com a mesma cara em todos os navegadores */
+.deslizante { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+.deslizante::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--color-petroleo) var(--preenchido, 50%), var(--color-borda) var(--preenchido, 50%)); }
+.deslizante::-moz-range-track { height: 6px; border-radius: 999px; background: var(--color-borda); }
+.deslizante::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--color-petroleo); }
+.deslizante::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--color-linho); border: 3px solid var(--color-petroleo); transition: transform 150ms ease; }
+.deslizante::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--color-linho); border: 3px solid var(--color-petroleo); }
+.deslizante:hover::-webkit-slider-thumb { transform: scale(1.12); }
+.deslizante:active::-webkit-slider-thumb { transform: scale(0.95); }
+.deslizante:focus-visible { outline: none; }
+.deslizante:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--color-linho), 0 0 0 7px var(--color-terracota); }
+.deslizante:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--color-linho), 0 0 0 7px var(--color-terracota); }
+
+
+.{ font-variant-numeric:; }
+
+/* Em fundos escuros, o anel de foco fica terracota; nos claros, petróleo (contraste acima de 3:1 nos dois) */
+:focus-visible { outline-color: var(--color-petroleo); }
+.escuro :focus-visible { outline-color: var(--color-terracota); }
