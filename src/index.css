@@ -63,7 +63,6 @@
 .deslizante:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--color-linho), 0 0 0 7px var(--color-terracota); }
 
 
-.{ font-variant-numeric:; }
 
 /* Em fundos escuros, o anel de foco fica terracota; nos claros, petróleo (contraste acima de 3:1 nos dois) */
 :focus-visible { outline-color: var(--color-petroleo); }
