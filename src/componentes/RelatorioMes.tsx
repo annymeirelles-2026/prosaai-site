@@ -19,6 +19,7 @@ export function RelatorioMes() {
     <Secao
       id="relatorio"
       fundo="noite"
+      chamada={{ pergunta: 'Quer receber um relatório assim todo mês?', origem: 'relatorio' }}
       titulo="Todo mês, você vê o que o seu WhatsApp fez sem você."
       texto={<p>Um relatório simples: quantas conversas foram atendidas, quantas chegaram fora do horário, o que mais perguntaram, o que passou para você e o que os clientes acharam.</p>}
     >

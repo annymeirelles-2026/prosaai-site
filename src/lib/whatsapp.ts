@@ -13,8 +13,23 @@ export function linkWhatsApp(numeroBruto: string, mensagem: string): string | nu
   return `https://wa.me/${n}?text=${encodeURIComponent(mensagem)}`
 }
 
-export const MENSAGEM_PADRAO =
-  'Olá! Vim pelo site da Prosa Aí e quero entender como um agente de atendimento no WhatsApp funcionaria no meu negócio.'
+/** Mensagem do piloto fechado: entra na lista de espera. */
+export const MENSAGEM_PILOTO =
+  'Olá! Vim pelo site da Prosa Aí e quero pedir um diagnóstico e entrar na lista de espera do piloto fechado da Romana.\nMeu nome:\nMeu negócio:\nCidade:'
+
+/** Mensagem para quando o piloto abrir (config.pilotoFechado = false). */
+export const MENSAGEM_ABERTA =
+  'Olá! Vim pelo site da Prosa Aí e quero entender como a Romana funcionaria no meu negócio.'
+
+/** Compatibilidade com o código antigo */
+export const MENSAGEM_PADRAO = MENSAGEM_ABERTA
+
+/** De onde veio o clique: vai no fim da mensagem para você saber qual botão funcionou, sem rastreador. */
+export type Origem = string
+
+export function comOrigem(mensagem: string, origem: Origem): string {
+  return `${mensagem}\n(site · ${origem})`
+}
 
 export function mensagemDiagnostico(e: Entradas, r: Resultado): string {
   return [

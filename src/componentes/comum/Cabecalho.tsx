@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { BotaoContato } from './BotaoContato'
 import { Marca } from './Marca'
 
 const links = [
@@ -7,7 +8,7 @@ const links = [
   { href: '#painel', texto: 'Quanto você perde' },
   { href: '#simulador', texto: 'Teste a Romana' },
   { href: '#pacote', texto: 'O pacote' },
-  { href: '#seguranca', texto: 'Segurança' },
+  { href: '#perguntas', texto: 'Perguntas' },
 ]
 
 /** Cabeçalho claro sobre o topo escuro; ganha fundo linho ao rolar. */
@@ -29,9 +30,9 @@ export function Cabecalho() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#inicio" className="flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight">
           <Marca claro={!solido} />
-          Prosa Aí
+          <span className="max-[400px]:sr-only">Prosa Aí</span>
         </a>
-        <nav aria-label="Seções do site" className="hidden lg:block">
+        <nav aria-label="Seções do site" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {links.map((l) => (
               <li key={l.href}>
@@ -40,12 +41,15 @@ export function Cabecalho() {
             ))}
           </ul>
         </nav>
-        <button type="button" className={`grid size-11 place-items-center rounded-full lg:hidden ${solido ? 'hover:bg-petroleo-claro' : 'hover:bg-linho/10'}`} aria-expanded={aberto} aria-controls="menu-celular" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} onClick={() => setAberto((a) => !a)}>
+        <div className="flex items-center gap-2">
+        <BotaoContato origem="cabecalho" texto="Quero conversar" comDiagnostico={false} className="min-h-11! whitespace-nowrap px-4! text-[0.95rem]" />
+        <button type="button" className={`grid size-11 place-items-center rounded-full xl:hidden ${solido ? 'hover:bg-petroleo-claro' : 'hover:bg-linho/10'}`} aria-expanded={aberto} aria-controls="menu-celular" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} onClick={() => setAberto((a) => !a)}>
           {aberto ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
+        </div>
       </div>
       {aberto && (
-        <nav id="menu-celular" aria-label="Seções do site" className="border-t border-borda px-5 pb-4 lg:hidden">
+        <nav id="menu-celular" aria-label="Seções do site" className="border-t border-borda px-5 pb-4 xl:hidden">
           <ul>
             {links.map((l) => (
               <li key={l.href}>

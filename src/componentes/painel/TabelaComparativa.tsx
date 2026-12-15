@@ -15,7 +15,24 @@ export function TabelaComparativa({ r, tempoManual, tempoAgente }: Props) {
     ['Resultado (receita − custo)', reais(r.manual.resultado), reais(r.agente.resultado)],
   ]
   return (
-    <div className="overflow-x-auto rounded-cartao border border-borda bg-white shadow-[0_1px_2px_rgb(30_36_43/0.06)]">
+    <>
+    {/* No celular: cartões empilhados, sem tabela rolando para o lado */}
+    <div className="rounded-cartao border border-borda bg-white p-5 shadow-[0_1px_2px_rgb(30_36_43/0.06)] sm:hidden">
+      <p className="text-titulo-3 font-semibold text-petroleo-escuro">Comparativo por mês</p>
+      <p className="mb-4 text-legenda text-grafite-suave">A taxa de fechamento é a mesma nos dois cenários; muda quantas conversas chegam a ser respondidas.</p>
+      <ul className="divide-y divide-borda/70">
+        {linhas.map(([item, m, a], i) => (
+          <li key={item} className={`py-3 ${i === linhas.length - 1 ? 'font-semibold' : ''}`}>
+            <p className="text-grafite">{item}</p>
+            <dl className="mt-1 grid grid-cols-2 gap-3 text-legenda">
+              <div><dt className="text-grafite-suave">Manual</dt><dd className="text-grafite">{m}</dd></div>
+              <div><dt className="font-semibold text-petroleo">Com agente</dt><dd className="text-petroleo-escuro">{a}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div className="hidden overflow-x-auto rounded-cartao border border-borda bg-white shadow-[0_1px_2px_rgb(30_36_43/0.06)]">
       <table className="w-full min-w-[34rem] text-left">
         <caption className="px-5 pt-5 text-left">
           <span className="block text-titulo-3 font-semibold text-petroleo-escuro">Comparativo por mês</span>
@@ -39,5 +56,6 @@ export function TabelaComparativa({ r, tempoManual, tempoAgente }: Props) {
         </tbody>
       </table>
     </div>
+    </>
   )
 }

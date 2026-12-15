@@ -26,8 +26,9 @@ export function VideoLeve() {
 
   return (
     <>
+      {/* Sem vídeo configurado, o botão não aparece (o topo só mostra VideoLeve quando há vídeo) */}
       <Botao ref={gatilho} variante="claro" disabled={!temVideo} onClick={() => { setAberto(true); setTocar(false) }} icone={<PlayCircle aria-hidden className="size-5" />}>
-        {temVideo ? 'Ver a demonstração em vídeo' : 'Vídeo em produção'}
+        Ver o vídeo da Romana
       </Botao>
       <AnimatePresence>
         {aberto && (

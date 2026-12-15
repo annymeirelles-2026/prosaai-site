@@ -32,7 +32,7 @@ export const ramos: Ramo[] = [
     resumo: 'Reserva feita às 23h, com a recepção fechada, e pesquisa depois da estadia para quem aceitou.',
     mensagens: [
       { autor: 'cliente', hora: '23:14', texto: 'Boa noite! Tem quarto para casal de 20 a 22 de janeiro?' },
-      { autor: 'romana', hora: '23:14', texto: 'Boa noite! Sou a Romana, assistente virtual da Pousada Maré, e uso inteligência artificial. Para 20 a 22/01 tenho a suíte com varanda: R$ 380 a diária, com café da manhã. Quer que eu reserve?', bastidor: 'Disponibilidade conferida no calendário de reservas' },
+      { autor: 'romana', hora: '23:14', texto: 'Boa noite! Sou a Romana, assistente virtual da Pousada Maré, e uso inteligência artificial. Para 20 a 22/01 tenho a suíte com varanda: R$ 380 a diária, com café da manhã. Quer que eu reserve?', bastidor: 'Datas conferidas na planilha de disponibilidade da pousada' },
       { autor: 'cliente', hora: '23:16', texto: 'Quero! Aceita cachorro pequeno?' },
       { autor: 'romana', hora: '23:16', texto: 'Aceita, sem taxa. Deixei a suíte separada até amanhã às 12h, e a recepção combina o sinal com você pela manhã. Posso te mandar uma mensagem depois da estadia para saber como foi?', bastidor: 'Pré-reserva criada e recepção avisada para combinar o pagamento' },
       { autor: 'cliente', hora: '23:17', texto: 'Pode sim.' },
@@ -69,6 +69,9 @@ export const ramos: Ramo[] = [
     ],
   },
 ]
+
+/** Ramos mostrados no site. Tire um da lista para escondê-lo sem apagar o roteiro. */
+export const RAMOS_DO_SITE: Ramo['id'][] = ['pousada', 'salao', 'clinica']
 
 /** Converte "23:14" em minutos desde a meia-noite. */
 export function minutos(hora: string): number {

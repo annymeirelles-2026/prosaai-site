@@ -1,10 +1,10 @@
 import { ChevronDown, Download, Info, Mail, MessageCircle, RotateCcw } from 'lucide-react'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useDiagnostico } from '../../contexto/Diagnostico'
 import { baixarCsv, montarCsv } from '../../lib/csv'
 import { numero, reais, tempo } from '../../lib/formatar'
 import { contato } from '../../lib/contato'
-import { mensagemDiagnostico } from '../../lib/whatsapp'
+import { comOrigem, mensagemDiagnostico } from '../../lib/whatsapp'
 import { Botao, BotaoLink } from '../comum/Botao'
 import { Secao } from '../comum/Secao'
 import { CampoSuposicao } from './CampoSuposicao'
@@ -28,7 +28,10 @@ function CarregandoGrafico() {
 export function PainelRetorno() {
   const { entradas: e, suposicoes: s, resultado: r, mudarEntrada, mudarSuposicao, restaurarSuposicoes } = useDiagnostico()
   const [baixando, setBaixando] = useState(false)
-  const link = contato(mensagemDiagnostico(e, r))
+  // O gráfico só monta no navegador: na pré-renderização fica o aviso de carregando
+  const [noNavegador, setNoNavegador] = useState(false)
+  useEffect(() => setNoNavegador(true), [])
+  const link = contato(comOrigem(mensagemDiagnostico(e, r), 'painel'))
 
   const exportar = () => {
     setBaixando(true)
@@ -43,7 +46,7 @@ export function PainelRetorno() {
       titulo="Quanto a demora para responder custa ao seu negócio?"
       texto={<p>Mexa nos quatro controles com os números do seu negócio. Os resultados mudam na hora. Tudo é calculado no seu navegador e nada do que você digita sai daqui.</p>}
     >
-      <div className="grid gap-8 lg:grid-cols-[22rem_1fr]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[22rem_1fr]">
         {/* Entradas */}
         <div className="space-y-6 rounded-cartao border border-borda bg-white p-5 shadow-[0_1px_2px_rgb(30_36_43/0.06)] sm:p-6 lg:sticky lg:top-24 lg:self-start">
           <p className="text-titulo-3 font-bold text-petroleo-escuro">Seus números</p>
@@ -60,9 +63,11 @@ export function PainelRetorno() {
           <p className="rounded-cartao border-l-4 border-terracota bg-linho px-5 py-4 text-grafite-suave">
             Para comparar: uma pessoa a mais só para responder mensagens custa pelo menos <strong className="text-grafite">R$ 1.621 por mês</strong> de salário em 2026, antes de encargos e benefícios (<a className="text-petroleo underline underline-offset-2 hover:text-petroleo-escuro" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm" target="_blank" rel="noopener noreferrer">Decreto 12.797/2025</a>).
           </p>
-          <Suspense fallback={<CarregandoGrafico />}>
-            <GraficoProjecao r={r} implantacao={s.implantacao} />
-          </Suspense>
+          {noNavegador ? (
+            <Suspense fallback={<CarregandoGrafico />}>
+              <GraficoProjecao r={r} implantacao={s.implantacao} />
+            </Suspense>
+          ) : <CarregandoGrafico />}
           <TabelaComparativa r={r} tempoManual={e.tempoRespostaMin} tempoAgente={s.tempoAgenteMin} />
 
           <div className="flex flex-wrap gap-3">

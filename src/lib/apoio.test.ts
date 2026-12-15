@@ -68,7 +68,8 @@ describe('contato', () => {
   it('sem número, abre e-mail com a mensagem pronta', () => {
     const c = contato('Olá, tudo?', '', 'prosa.ai26@gmail.com')
     expect(c?.canal).toBe('email')
-    expect(c?.href).toBe('mailto:prosa.ai26@gmail.com?subject=Contato%20pelo%20site%20da%20Prosa%20A%C3%AD&body=Ol%C3%A1%2C%20tudo%3F')
+    // piloto fechado: o assunto já pede diagnóstico e lista de espera
+    expect(c?.href).toBe(`mailto:prosa.ai26@gmail.com?subject=${encodeURIComponent('Diagnóstico e lista de espera do piloto · Prosa Aí')}&body=Ol%C3%A1%2C%20tudo%3F`)
   })
   it('sem número e sem e-mail válido, não há contato', () => {
     expect(contato('oi', '', '')).toBeNull()

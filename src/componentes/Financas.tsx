@@ -118,6 +118,7 @@ export function Financas() {
     <Secao
       id="financas"
       fundo="areia"
+      chamada={{ pergunta: 'Quer as ferramentas junto com o atendimento?', origem: 'financas' }}
       titulo="O financeiro vem junto: preço certo e caixa separado."
       texto={<p>De nada adianta atender mais se o preço não paga as contas. Junto do atendimento, você recebe ferramentas simples para cobrar o valor certo e ver quanto o negócio dá de verdade. Experimente aqui com os seus números: nada sai do seu navegador.</p>}
     >

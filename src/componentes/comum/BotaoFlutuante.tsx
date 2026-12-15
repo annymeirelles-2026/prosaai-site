@@ -3,21 +3,30 @@ import { Mail, MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useDiagnostico } from '../../contexto/Diagnostico'
 import { contato } from '../../lib/contato'
-import { MENSAGEM_PADRAO, mensagemDiagnostico } from '../../lib/whatsapp'
+import { config } from '../../config'
+import { comOrigem, MENSAGEM_ABERTA, MENSAGEM_PILOTO, mensagemDiagnostico } from '../../lib/whatsapp'
 
-/** Botão de WhatsApp fixo no canto. Some enquanto o número não estiver configurado em src/config.ts. */
+/**
+ * Botão de contato fixo no canto, a partir do tablet. No celular ele não aparece: o cabeçalho fixo
+ * já leva o botão "Quero conversar" no alto da tela, e uma faixa no pé cobriria o texto.
+ * Aparece depois do topo e some quando a chamada final entra na tela.
+ */
 export function BotaoFlutuante() {
   const { entradas, resultado, usado } = useDiagnostico()
   const [visivel, setVisivel] = useState(false)
 
   useEffect(() => {
-    const aoRolar = () => setVisivel(window.scrollY > 480)
+    const aoRolar = () => {
+      const final = document.getElementById('conversar')
+      const pertoDoFim = final ? final.getBoundingClientRect().top < window.innerHeight : false
+      setVisivel(window.scrollY > 640 && !pertoDoFim)
+    }
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
     return () => window.removeEventListener('scroll', aoRolar)
   }, [])
 
-  const link = contato(usado ? mensagemDiagnostico(entradas, resultado) : MENSAGEM_PADRAO)
+  const link = contato(comOrigem(usado ? mensagemDiagnostico(entradas, resultado) : config.pilotoFechado ? MENSAGEM_PILOTO : MENSAGEM_ABERTA, 'flutuante'))
   if (!link) return null
 
   return (
@@ -31,10 +40,10 @@ export function BotaoFlutuante() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 12 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-5 right-5 z-50 inline-flex min-h-14 items-center gap-2 rounded-full bg-petroleo px-5 font-semibold text-white shadow-[0_1px_2px_rgb(30_36_43/0.06)] transition-colors hover:bg-petroleo-escuro active:scale-95"
+          className="fixed bottom-5 right-5 z-50 hidden items-center sm:inline-flex min-h-14 items-center gap-2 rounded-full bg-petroleo px-5 font-semibold text-white shadow-[0_1px_2px_rgb(30_36_43/0.06)] transition-colors hover:bg-petroleo-escuro active:scale-95"
         >
           {link.canal === 'whatsapp' ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}
-          {usado ? 'Enviar meu diagnóstico' : link.canal === 'whatsapp' ? 'Conversar no WhatsApp' : 'Falar com a Prosa Aí'}
+          {usado ? 'Enviar meus números' : config.pilotoFechado ? 'Quero conversar sobre o piloto' : 'Quero conversar'}
         </motion.a>
       )}
     </AnimatePresence>

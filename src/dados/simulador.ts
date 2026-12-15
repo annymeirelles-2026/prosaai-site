@@ -39,7 +39,7 @@ export const segmentos: Segmento[] = [
         pergunta: 'Tem vaga para o feriado?',
         resposta: 'Para o feriado tenho o quarto standard (R$ 290 a diária) e a suíte com varanda (R$ 380), as duas com café da manhã. Quer que eu separe uma delas?',
         bastidores: [
-          { tipo: 'agenda', texto: 'Calendário de reservas consultado' },
+          { tipo: 'agenda', texto: 'Planilha de disponibilidade da pousada consultada' },
           { tipo: 'banco', texto: 'Contato salvo no histórico da pousada' },
         ],
       },
@@ -141,3 +141,6 @@ export const segmentos: Segmento[] = [
     ],
   },
 ]
+
+/** Segmentos mostrados no site. Tire um da lista para escondê-lo sem apagar o roteiro. */
+export const SEGMENTOS_DO_SITE = ['pousada', 'salao', 'clinica']

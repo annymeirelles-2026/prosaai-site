@@ -15,6 +15,7 @@ export function Dor() {
     <Secao
       id="dor"
       titulo="Você é a recepção, o caixa e o atendimento ao mesmo tempo."
+      chamada={{ pergunta: 'Quer tirar o repetitivo das suas costas?', origem: 'dor' }}
       texto={<p>Quem toca um pequeno negócio responde o WhatsApp entre um cliente e outro, à noite e no domingo. Contratar alguém só para isso pesa no caixa. A Prosa Aí assume o que se repete e devolve para você o que precisa de você.</p>}
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
@@ -35,15 +36,15 @@ export function Dor() {
 
         <aside aria-labelledby="lei-titulo" className="self-start rounded-cartao bg-petroleo p-7 text-linho">
           <Scale aria-hidden className="mb-4 size-7 text-terracota" />
-          <h3 id="lei-titulo" className="text-titulo-3 font-bold">A escala muda em 16 de dezembro de 2026</h3>
+          <h3 id="lei-titulo" className="text-titulo-3 font-bold">A Emenda 141 acaba com a escala 6x1</h3>
           <p className="mt-3 text-areia/90">
-            A Emenda Constitucional 141 acaba com a escala 6x1. Quem trabalha com carteira assinada passa a ter dois dias de descanso remunerado por semana e jornada de até 42 horas, que cai para 40 horas 14 meses depois da publicação.
+            A partir de 16 de dezembro de 2026, quem tem carteira assinada passa a ter 2 folgas por semana, com jornada máxima de 42 horas semanais, sem redução de salário. Em dezembro de 2027, o limite cai para 40 horas.
           </p>
           <p className="mt-3 text-areia/90">
             Na prática, as folgas de quem cuida da recepção precisam de cobertura. Um salário mínimo em 2026 é de R$ 1.621 por mês, antes de encargos e benefícios.
           </p>
           <p className="mt-5 text-sm text-areia/70">
-            Fontes: <a className="underline underline-offset-2 hover:text-linho" href="https://www12.senado.leg.br/noticias/materias/2026/10/16/congresso-promulga-o-fim-da-escala-6x1-e-aposentadoria-de-agentes-de-saude" target="_blank" rel="noopener noreferrer">Agência Senado, 16/10/2026</a> e <a className="underline underline-offset-2 hover:text-linho" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm" target="_blank" rel="noopener noreferrer">Decreto 12.797/2025</a>.
+            Fontes: <a className="underline underline-offset-2 hover:text-linho" href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm" target="_blank" rel="noopener noreferrer">Emenda Constitucional 141, de 16/10/2026</a> e <a className="underline underline-offset-2 hover:text-linho" href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm" target="_blank" rel="noopener noreferrer">Decreto 12.797/2025</a>.
           </p>
         </aside>
       </div>
