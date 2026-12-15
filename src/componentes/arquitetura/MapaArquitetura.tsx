@@ -16,7 +16,7 @@ const etapas: Etapa[] = [
 export function MapaArquitetura() {
   const [ativa, setAtiva] = useState(etapas[0])
   return (
-    <Secao id="como-funciona" fundo="areia" titulo="Como funciona por dentro." texto={<p>Quatro peças conversando, e uma pessoa sempre no fim da linha. Toque em cada uma.</p>}>
+    <Secao id="como-funciona" fundo="areia" titulo="Como funciona por dentro." chamada={{ pergunta: 'Quer ver como ficaria no seu negócio?', origem: 'como-funciona' }} texto={<p>Cinco peças conversando, e a última é sempre uma pessoa. Toque em cada uma.</p>}>
       <ol className="flex flex-col items-stretch gap-2 md:flex-row md:items-center">
         {etapas.map((et, i) => (
           <li key={et.id} className="contents">

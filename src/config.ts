@@ -42,4 +42,28 @@ export const config = {
    * para este endereço, já com a mensagem pronta. Vazio: não aparece.
    */
   email: 'prosa.ai26@gmail.com',
-} as const
+
+  /**
+   * Endereço oficial do site, usado no Google (endereço canônico e mapa do site).
+   */
+  site: 'https://www.prosaai.app.br/',
+
+  /**
+   * Piloto fechado: enquanto true, os botões convidam para a lista de espera do piloto
+   * e o site explica o que acontece com o contato de quem entra na lista.
+   */
+  pilotoFechado: true,
+
+  /**
+   * Podcast Prosa Aí Lab. episodioSpotify: o código do episódio no endereço do Spotify
+   * (em open.spotify.com/episode/1LZ6NaE899uVhQbyCDRC99, o código é 1LZ6NaE899uVhQbyCDRC99).
+   * Vazio: a seção do podcast e o ícone do rodapé não aparecem.
+   * vozesDeIA: true enquanto as vozes forem geradas por inteligência artificial (o site avisa).
+   */
+  podcast: {
+    episodioSpotify: '1LZ6NaE899uVhQbyCDRC99',
+    titulo: 'Prosa Aí: IA e Automação na Prática',
+    duracao: '27 min',
+    vozesDeIA: true,
+  },
+}

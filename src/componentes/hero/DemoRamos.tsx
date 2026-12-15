@@ -1,7 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { minutos, ramos, type Mensagem, type Ramo } from '../../dados/ramos'
+import { minutos, RAMOS_DO_SITE, ramos as todosRamos, type Mensagem, type Ramo } from '../../dados/ramos'
+
+const ramos = todosRamos.filter((r) => RAMOS_DO_SITE.includes(r.id))
 
 const RITMO_MS = 1900
 
@@ -82,7 +84,7 @@ export function DemoRamos() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Escolha um tipo de negócio" className="mb-5 flex flex-wrap gap-2">
+      {ramos.length > 1 && <div role="tablist" aria-label="Escolha um tipo de negócio" className="mb-5 flex flex-wrap gap-2">
         {ramos.map((r) => (
           <button
             key={r.id}
@@ -96,9 +98,9 @@ export function DemoRamos() {
             {r.nome}
           </button>
         ))}
-      </div>
+      </div>}
 
-      <div id="cena-ramo" role="tabpanel" className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_13rem]">
+      <div id="cena-ramo" role={ramos.length > 1 ? 'tabpanel' : undefined} className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_13rem]">
         <figure className="overflow-hidden rounded-[1.75rem] bg-[#EAE3D7] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] ring-1 ring-black/10">
           <div className="flex items-center gap-3 bg-petroleo px-4 py-3 text-linho">
             <span aria-hidden className="grid size-9 place-items-center rounded-full bg-terracota font-bold text-grafite">R</span>

@@ -1,4 +1,7 @@
 import { config } from '../config'
+
+/** Assunto do e-mail de contato: no piloto fechado, já diz que é diagnóstico e lista de espera. */
+export const ASSUNTO_EMAIL = config.pilotoFechado ? 'Diagnóstico e lista de espera do piloto · Prosa Aí' : 'Contato pelo site da Prosa Aí'
 import { linkWhatsApp } from './whatsapp'
 
 export interface Contato { href: string; canal: 'whatsapp' | 'email' }
@@ -17,6 +20,6 @@ export function contato(mensagem: string, numero: string = config.whatsappNumero
   const wa = linkWhatsApp(numero, mensagem)
   if (wa) return { href: wa, canal: 'whatsapp' }
   const e = emailValido(email)
-  if (e) return { href: `mailto:${e}?subject=${encodeURIComponent('Contato pelo site da Prosa Aí')}&body=${encodeURIComponent(mensagem)}`, canal: 'email' }
+  if (e) return { href: `mailto:${e}?subject=${encodeURIComponent(ASSUNTO_EMAIL)}&body=${encodeURIComponent(mensagem)}`, canal: 'email' }
   return null
 }

@@ -1,4 +1,5 @@
-import { BarChart3, GraduationCap, MessageCircle, Wallet } from 'lucide-react'
+import { BarChart3, CheckCircle2, GraduationCap, MessageCircle, Wallet } from 'lucide-react'
+import { BotaoContato } from './comum/BotaoContato'
 import { Secao } from './comum/Secao'
 
 const itens = [
@@ -13,6 +14,13 @@ const passos = [
   { titulo: 'Base de respostas', texto: 'Serviços, preços, horários e regras do seu negócio, escritos com você.' },
   { titulo: 'Teste com você', texto: 'Você conversa com a Romana antes de qualquer cliente e pede os ajustes.' },
   { titulo: 'No ar', texto: 'A Romana começa a atender, e o primeiro relatório chega no fim do mês.' },
+]
+
+const garantias = [
+  'Você testa a Romana antes de qualquer cliente',
+  'Nada vai ao ar sem o seu ok',
+  'Você pode pausar a Romana quando quiser',
+  'Pagamento e reclamação sempre com uma pessoa',
 ]
 
 export function Pacote() {
@@ -40,6 +48,15 @@ export function Pacote() {
           </li>
         ))}
       </ol>
+
+      <div className="mt-14 grid gap-8 rounded-cartao border border-borda bg-white p-6 sm:p-8 md:grid-cols-[minmax(0,1.3fr)_auto] md:items-center">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {garantias.map((g) => (
+            <li key={g} className="flex gap-2 text-grafite"><CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-petroleo" />{g}</li>
+          ))}
+        </ul>
+        <BotaoContato origem="pacote" className="w-full md:w-auto" />
+      </div>
     </Secao>
   )
 }

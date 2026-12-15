@@ -9,11 +9,14 @@ import { Financas } from './componentes/Financas'
 import { Hero } from './componentes/hero/Hero'
 import { Pacote } from './componentes/Pacote'
 import { PainelRetorno } from './componentes/painel/PainelRetorno'
+import { Perguntas } from './componentes/Perguntas'
+import { Podcast } from './componentes/Podcast'
 import { RelatorioMes } from './componentes/RelatorioMes'
 import { Seguranca } from './componentes/Seguranca'
 import { SimuladorRomana } from './componentes/simulador/SimuladorRomana'
 import { ProvedorDiagnostico } from './contexto/Diagnostico'
 
+// Ordem da versão 4: a da versão 3, com "Ouça a equipe" depois da demonstração e as perguntas frequentes antes da chamada final.
 export default function App() {
   return (
     // reducedMotion="user": quem pede menos movimento no sistema vê a página sem animações
@@ -26,10 +29,12 @@ export default function App() {
           <RelatorioMes />
           <PainelRetorno />
           <SimuladorRomana />
+          <Podcast />
           <Financas />
           <Pacote />
           <MapaArquitetura />
           <Seguranca />
+          <Perguntas />
           <ChamadaFinal />
         </main>
         <Rodape />

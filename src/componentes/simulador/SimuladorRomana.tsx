@@ -22,6 +22,7 @@ export function SimuladorRomana() {
   return (
     <Secao
       id="simulador"
+      chamada={{ pergunta: 'Quer a Romana no WhatsApp do seu negócio?', origem: 'simulador' }}
       titulo="Teste a Romana: escolha um negócio e faça uma pergunta."
       texto={<p>A Romana é a agente de atendimento da Prosa Aí. Aqui ela responde com roteiros prontos, escritos para mostrar o comportamento: nenhuma inteligência artificial é chamada nesta página e os negócios são fictícios.</p>}
     >
