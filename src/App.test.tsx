@@ -32,10 +32,10 @@ describe('página completa', () => {
   it('diz que os números são estimativa', () => {
     expect(html).toContain('Não é promessa de resultado')
   })
-  it('os botões abrem o WhatsApp da Romana, com a origem do clique, e as redes aparecem', () => {
+  it('os botões abrem o WhatsApp da Romana, sem marcação de origem, e as redes aparecem', () => {
     expect(html).toContain('wa.me/5522999739934')
     expect(html).toContain('mailto:prosa.ai26@gmail.com')
-    expect(html).toContain(encodeURIComponent('(site · topo)'))
+    expect(html).not.toContain(encodeURIComponent('(site ·'))
     expect(html).toContain('https://www.instagram.com/prosa_ai/')
     expect(html).toContain('https://www.youtube.com/@prosaaibr')
   })

@@ -24,11 +24,11 @@ export const MENSAGEM_ABERTA =
 /** Compatibilidade com o código antigo */
 export const MENSAGEM_PADRAO = MENSAGEM_ABERTA
 
-/** De onde veio o clique: vai no fim da mensagem para você saber qual botão funcionou, sem rastreador. */
+/** De onde veio o clique. Não aparece mais na mensagem (decisão de 22/12): o cliente não vê marcação. */
 export type Origem = string
 
-export function comOrigem(mensagem: string, origem: Origem): string {
-  return `${mensagem}\n(site · ${origem})`
+export function comOrigem(mensagem: string, _origem: Origem): string {
+  return mensagem
 }
 
 export function mensagemDiagnostico(e: Entradas, r: Resultado): string {
