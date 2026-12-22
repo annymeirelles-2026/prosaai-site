@@ -1,5 +1,5 @@
 /**
- * Roteiros do simulador "Teste a Romana na prática".
+ * Roteiros do simulador "Converse com a Romana".
  * São respostas prontas, escritas para mostrar o comportamento. Nenhuma IA é chamada no site.
  * Negócios e preços são de exemplo.
  */

@@ -15,7 +15,7 @@ export const perguntasFrequentes: PerguntaFrequente[] = [
   },
   {
     pergunta: 'Quanto tempo leva a implantação?',
-    resposta: 'O caminho é sempre o mesmo: conversa de diagnóstico, base de respostas escrita com você, teste com a sua equipe antes de qualquer cliente e só então a Romana entra no ar. O tempo de cada etapa depende do negócio.',
+    resposta: 'O caminho é sempre o mesmo: conversa de diagnóstico, base de respostas escrita com você, conversas da sua equipe com a Romana antes de qualquer cliente e só então a Romana entra no ar. O tempo de cada etapa depende do negócio.',
   },
   {
     pergunta: 'Tem fidelidade? Como cancelo?',

@@ -12,7 +12,7 @@ const itens = [
 const passos = [
   { titulo: 'Conversa de diagnóstico', texto: 'Entender o que mais perguntam, o que só você pode responder e onde o tempo se perde.' },
   { titulo: 'Base de respostas', texto: 'Serviços, preços, horários e regras do seu negócio, escritos com você.' },
-  { titulo: 'Teste com você', texto: 'Você conversa com a Romana antes de qualquer cliente e pede os ajustes.' },
+  { titulo: 'Converse com a Romana', texto: 'Você conversa com a Romana antes de qualquer cliente e pede os ajustes.' },
   { titulo: 'No ar', texto: 'A Romana começa a atender, e o primeiro relatório chega no fim do mês.' },
 ]
 

@@ -6,7 +6,7 @@ import { Marca } from './Marca'
 const links = [
   { href: '#relatorio', texto: 'Relatório' },
   { href: '#painel', texto: 'Quanto você perde' },
-  { href: '#simulador', texto: 'Teste a Romana' },
+  { href: '#simulador', texto: 'Converse com a Romana' },
   { href: '#pacote', texto: 'O pacote' },
   { href: '#perguntas', texto: 'Perguntas' },
 ]
