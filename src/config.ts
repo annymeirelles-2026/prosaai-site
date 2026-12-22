@@ -8,7 +8,7 @@ export const config = {
    * Exemplo de formato: '5521900000000'.
    * Enquanto estiver vazio, os botões de WhatsApp aparecem desativados e o botão flutuante some.
    */
-  whatsappNumero: '',
+  whatsappNumero: '5522999739934',
 
   /**
    * Vídeo de demonstração. Preencha UM dos dois (ou nenhum).
@@ -52,7 +52,7 @@ export const config = {
    * Piloto fechado: enquanto true, os botões convidam para a lista de espera do piloto
    * e o site explica o que acontece com o contato de quem entra na lista.
    */
-  pilotoFechado: true,
+  pilotoFechado: false,
 
   /**
    * Podcast Prosa Aí Lab. episodioSpotify: o código do episódio no endereço do Spotify

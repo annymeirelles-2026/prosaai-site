@@ -43,7 +43,7 @@ export function BotaoFlutuante() {
           className="fixed bottom-5 right-5 z-50 hidden items-center sm:inline-flex min-h-14 items-center gap-2 rounded-full bg-petroleo px-5 font-semibold text-white shadow-[0_1px_2px_rgb(30_36_43/0.06)] transition-colors hover:bg-petroleo-escuro active:scale-95"
         >
           {link.canal === 'whatsapp' ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}
-          {usado ? 'Enviar meus números' : config.pilotoFechado ? 'Quero conversar sobre o piloto' : 'Quero conversar'}
+          {usado ? 'Enviar meus números' : config.pilotoFechado ? 'Quero conversar sobre o piloto' : 'Converse com a Romana'}
         </motion.a>
       )}
     </AnimatePresence>

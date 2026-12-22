@@ -19,15 +19,15 @@ export const perguntasFrequentes: PerguntaFrequente[] = [
   },
   {
     pergunta: 'Tem fidelidade? Como cancelo?',
-    resposta: 'Estamos em piloto fechado, então ainda não há condição comercial publicada. Tudo é combinado por escrito antes de qualquer compromisso.',
+    resposta: 'Prazo e cancelamento são combinados por escrito antes de qualquer compromisso, de um jeito simples e sem letra miúda.',
   },
   {
     pergunta: 'O que acontece quando o cliente quer falar com uma pessoa?',
     resposta: 'A Romana avisa logo no começo que é inteligência artificial. Quando o assunto é pagamento, reclamação, saúde ou o cliente pede para falar com alguém, ela passa a conversa para a sua equipe com um resumo do que a pessoa quer.',
   },
   {
-    pergunta: 'Como funciona o piloto fechado?',
-    resposta: 'O site apresenta a proposta e recebe o interesse de quem quer entrar na lista de espera. Ele não fecha venda nem recebe pagamento. Seu nome, o do seu negócio e o seu contato servem só para falarmos sobre o piloto, não são repassados a ninguém e são apagados quando você pedir.',
+    pergunta: 'Como eu começo?',
+    resposta: 'Toque em "Converse com a Romana". Ela explica como funciona e, se fizer sentido, passa a conversa para uma pessoa da Prosa Aí. O site não fecha venda nem recebe pagamento. Seu nome, o do seu negócio e o seu contato servem só para falarmos sobre a Prosa Aí, não são repassados a ninguém e são apagados quando você pedir.',
   },
   {
     pergunta: 'A Romana é um robô?',
@@ -35,7 +35,7 @@ export const perguntasFrequentes: PerguntaFrequente[] = [
   },
   {
     pergunta: 'Quanto custa?',
-    resposta: 'Ainda não há preço fechado: estamos no piloto. As condições são conversadas com cada negócio e ficam por escrito. Se houver custo do próprio WhatsApp, ele é explicado antes de qualquer compromisso.',
+    resposta: 'A Romana te passa os valores na conversa. Tudo fica por escrito antes de qualquer compromisso, e se houver custo do próprio WhatsApp, ele é explicado antes.',
   },
   {
     pergunta: 'Como ficam os dados dos meus clientes?',

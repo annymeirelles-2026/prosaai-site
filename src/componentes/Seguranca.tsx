@@ -63,7 +63,7 @@ export function Seguranca() {
           </div>
         ))}
       </div>
-      <p className="mt-6 text-sm text-grafite-suave">O vídeo (YouTube, em modo de privacidade reforçada) e o episódio do podcast (Spotify) só carregam depois que você toca neles. Se você escrever para entrar na lista de espera do piloto, seu nome, o do seu negócio e o seu contato servem só para isso e são apagados quando você pedir.</p>
+      <p className="mt-6 text-sm text-grafite-suave">O vídeo (YouTube, em modo de privacidade reforçada) e o episódio do podcast (Spotify) só carregam depois que você toca neles. Se você escrever para entrar na lista de espera, seu nome, o do seu negócio e o seu contato servem só para isso e são apagados quando você pedir.</p>
     </Secao>
   )
 }

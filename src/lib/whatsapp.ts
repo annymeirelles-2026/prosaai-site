@@ -19,7 +19,7 @@ export const MENSAGEM_PILOTO =
 
 /** Mensagem para quando o piloto abrir (config.pilotoFechado = false). */
 export const MENSAGEM_ABERTA =
-  'Olá! Vim pelo site da Prosa Aí e quero entender como a Romana funcionaria no meu negócio.'
+  'Oi, Romana! Vim pelo site da Prosa Aí e quero entender como funciona para o meu negócio.'
 
 /** Compatibilidade com o código antigo */
 export const MENSAGEM_PADRAO = MENSAGEM_ABERTA

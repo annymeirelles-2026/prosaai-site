@@ -6,10 +6,10 @@ import { comOrigem, MENSAGEM_ABERTA, MENSAGEM_PILOTO, mensagemDiagnostico, type 
 import { Botao, BotaoLink } from './Botao'
 
 /** Texto do pedido principal. Muda sozinho quando o piloto abrir (config.pilotoFechado = false). */
-export const TEXTO_PEDIDO = config.pilotoFechado ? 'Quero conversar sobre o piloto' : 'Quero conversar'
+export const TEXTO_PEDIDO = config.pilotoFechado ? 'Quero conversar sobre o piloto' : 'Converse com a Romana'
 
 /** Aviso curto sobre o contato de quem entra na lista de espera (LGPD: finalidade clara). */
-export const AVISO_LISTA = 'Seu nome, o do seu negócio e o seu contato servem só para falarmos sobre o piloto. Não são repassados a ninguém e são apagados quando você pedir.'
+export const AVISO_LISTA = 'Seu nome, o do seu negócio e o seu contato servem só para falarmos sobre a Prosa Aí. Não são repassados a ninguém e são apagados quando você pedir.'
 
 interface Props {
   origem: Origem
