@@ -105,7 +105,7 @@
   backdrop-filter: blur(10px);
 }
 .texto-brilho {
-  background: linear-gradient(90deg, #9BE7F0, #2BC8DA 45%, #F0B48F);
+  background: linear-gradient(90deg, #9BE7F0, #2BC8DA 50%, #E1F0FA);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 /* Ponto "online" que pulsa */

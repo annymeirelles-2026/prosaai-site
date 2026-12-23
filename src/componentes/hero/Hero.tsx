@@ -59,7 +59,7 @@ export function Hero() {
             A Romana responde preço, horário e disponibilidade em até 1 minuto, marca, confirma e lembra o cliente na véspera. Quando o assunto pede uma pessoa, ela chama você.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <BotaoContato origem="topo" comDiagnostico={false} className="shadow-[0_10px_30px_-10px_rgb(200_125_85/0.8)] max-[380px]:px-4" />
+            <BotaoContato origem="topo" comDiagnostico={false} className="max-[380px]:px-4" />
             <BotaoLink href="#painel" variante="claro" icone={<Calculator aria-hidden className="size-5" />}>Calcular quanto você perde</BotaoLink>
             {temVideo && <VideoLeve />}
           </div>

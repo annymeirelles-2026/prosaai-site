@@ -12,5 +12,6 @@ export const cores = {
   cinzaLinha: '#63707C',
   borda: '#D8E4EE',
   bordaNoite: '#1B4466',
+  turquesa: '#2BC8DA',
   branco: '#FFFFFF',
 } as const

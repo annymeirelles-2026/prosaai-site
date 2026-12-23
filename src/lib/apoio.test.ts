@@ -51,6 +51,7 @@ describe('contraste da paleta (WCAG AA)', () => {
     expect(contraste(cores.terracotaTexto, cores.linho)).toBeGreaterThan(4.5)
     expect(contraste(cores.terracotaTexto, cores.areia)).toBeGreaterThan(4.5)
     expect(contraste(cores.grafite, cores.terracota)).toBeGreaterThan(4.5)
+    expect(contraste(cores.noite, cores.turquesa)).toBeGreaterThan(4.5)
     expect(contraste(cores.areia, cores.petroleoEscuro)).toBeGreaterThan(4.5)
   })
   it('linha do gráfico passa de 3:1; terracota fica só como fundo de botão com texto grafite', () => {
