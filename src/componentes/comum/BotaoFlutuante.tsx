@@ -9,7 +9,7 @@ import { comOrigem, MENSAGEM_ABERTA, MENSAGEM_PILOTO, mensagemDiagnostico } from
 /**
  * Botão de contato fixo no canto, a partir do tablet. No celular ele não aparece: o cabeçalho fixo
  * já leva o botão "Quero conversar" no alto da tela, e uma faixa no pé cobriria o texto.
- * Aparece depois do topo e some quando a chamada final entra na tela.
+ * Aparece depois do topo e some quando a chamada final ou outro botão de contato entra na tela.
  */
 export function BotaoFlutuante() {
   const { entradas, resultado, usado } = useDiagnostico()
@@ -19,7 +19,12 @@ export function BotaoFlutuante() {
     const aoRolar = () => {
       const final = document.getElementById('conversar')
       const pertoDoFim = final ? final.getBoundingClientRect().top < window.innerHeight : false
-      setVisivel(window.scrollY > 640 && !pertoDoFim)
+      // Some quando outro botão de contato está na tela, para nunca aparecerem dois iguais
+      const outroNaTela = Array.from(document.querySelectorAll('[data-chamada]')).some((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top < window.innerHeight && r.bottom > 0
+      })
+      setVisivel(window.scrollY > 640 && !pertoDoFim && !outroNaTela)
     }
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })

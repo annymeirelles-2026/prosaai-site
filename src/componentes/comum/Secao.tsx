@@ -39,7 +39,7 @@ export function Secao({ id, titulo, texto, children, fundo = 'linho', lateral, c
         </header>
         {children}
         {chamada && (
-          <div className={`mt-12 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between ${escuro ? 'border-borda-noite' : 'border-borda'}`}>
+          <div data-chamada className={`mt-12 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between ${escuro ? 'border-borda-noite' : 'border-borda'}`}>
             <p className={`text-destaque font-semibold ${escuro ? 'text-linho' : 'text-petroleo-escuro'}`}>{chamada.pergunta}</p>
             <BotaoContato origem={chamada.origem} variante={escuro ? 'claro' : 'secundario'} />
           </div>

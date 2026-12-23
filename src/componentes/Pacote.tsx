@@ -73,7 +73,7 @@ export function Pacote() {
         ))}
       </ol>
 
-      <div className="mt-14 grid gap-8 rounded-cartao bg-gradient-to-br from-noite to-petroleo-escuro p-6 text-linho sm:p-8 md:grid-cols-[minmax(0,1.3fr)_auto] md:items-center">
+      <div data-chamada className="mt-14 grid gap-8 rounded-cartao bg-gradient-to-br from-noite to-petroleo-escuro p-6 text-linho sm:p-8 md:grid-cols-[minmax(0,1.3fr)_auto] md:items-center">
         <ul className="grid gap-3 sm:grid-cols-2">
           {garantias.map((g) => (
             <li key={g} className="flex gap-2"><CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-turquesa" />{g}</li>
