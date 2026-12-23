@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Mail, MessageCircle } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { FotoRomana } from './BotaoContato'
 import { useEffect, useState } from 'react'
 import { useDiagnostico } from '../../contexto/Diagnostico'
 import { contato } from '../../lib/contato'
@@ -45,9 +46,9 @@ export function BotaoFlutuante() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 12 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-5 right-5 z-50 hidden items-center sm:inline-flex min-h-14 items-center gap-2 rounded-full bg-petroleo px-5 font-semibold text-white shadow-[0_1px_2px_rgb(30_36_43/0.06)] transition-colors hover:bg-petroleo-escuro active:scale-95"
+          className="fixed bottom-5 right-5 z-50 hidden items-center sm:inline-flex min-h-14 items-center gap-2 rounded-full bg-turquesa px-5 font-semibold text-noite shadow-[0_10px_30px_-10px_rgb(43_200_218/0.9)] transition-colors hover:bg-turquesa-claro active:scale-95"
         >
-          {link.canal === 'whatsapp' ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}
+          {link.canal === 'whatsapp' ? <FotoRomana tamanho={34} /> : <Mail aria-hidden className="size-5" />}
           {usado ? 'Enviar meus números' : config.pilotoFechado ? 'Quero conversar sobre o piloto' : 'Converse com a Romana'}
         </motion.a>
       )}

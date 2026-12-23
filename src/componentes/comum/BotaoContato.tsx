@@ -20,6 +20,11 @@ interface Props {
   comDiagnostico?: boolean
 }
 
+/** Foto pequena e redonda da Romana, no lugar do ícone de balão, nos botões que abrem o WhatsApp dela */
+export function FotoRomana({ tamanho = 30 }: { tamanho?: number }) {
+  return <img src="/romana.jpg" alt="" width={tamanho} height={tamanho} decoding="async" className="-my-1 -ml-2.5 shrink-0 rounded-full object-cover ring-2 ring-white/80" style={{ width: tamanho, height: tamanho }} />
+}
+
 /** Botão de contato único: WhatsApp quando houver número; senão, e-mail com a mesma mensagem pronta. */
 export function BotaoContato({ origem, texto = TEXTO_PEDIDO, variante = 'principal', className, comDiagnostico = true }: Props) {
   const { entradas, resultado, usado } = useDiagnostico()
@@ -34,7 +39,7 @@ export function BotaoContato({ origem, texto = TEXTO_PEDIDO, variante = 'princip
       className={className}
       target={whatsapp ? '_blank' : undefined}
       rel="noopener noreferrer"
-      icone={whatsapp ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}
+      icone={whatsapp ? <FotoRomana /> : <Mail aria-hidden className="size-5" />}
     >
       {texto}
     </BotaoLink>

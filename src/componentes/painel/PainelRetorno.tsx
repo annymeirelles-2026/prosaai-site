@@ -1,3 +1,4 @@
+import { FotoRomana } from '../comum/BotaoContato'
 import { ChevronDown, Download, Info, Mail, MessageCircle, RotateCcw } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useDiagnostico } from '../../contexto/Diagnostico'
@@ -73,7 +74,7 @@ export function PainelRetorno() {
           <div className="flex flex-wrap gap-3">
             <Botao variante="secundario" carregando={baixando} onClick={exportar} icone={<Download aria-hidden className="size-5" />}>Baixar diagnóstico (.csv)</Botao>
             {link ? (
-              <BotaoLink href={link.href} target={link.canal === 'whatsapp' ? '_blank' : undefined} rel="noopener noreferrer" icone={link.canal === 'whatsapp' ? <MessageCircle aria-hidden className="size-5" /> : <Mail aria-hidden className="size-5" />}>
+              <BotaoLink href={link.href} target={link.canal === 'whatsapp' ? '_blank' : undefined} rel="noopener noreferrer" icone={link.canal === 'whatsapp' ? <FotoRomana /> : <Mail aria-hidden className="size-5" />}>
                 {link.canal === 'whatsapp' ? 'Enviar o resumo pelo WhatsApp' : 'Enviar o resumo por e-mail'}
               </BotaoLink>
             ) : (
