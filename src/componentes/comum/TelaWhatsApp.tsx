@@ -1,4 +1,4 @@
-import { Camera, ChevronLeft, Mic, Paperclip, Phone, Smile, Video } from 'lucide-react'
+import { Camera, ChevronDown, ChevronLeft, Mic, Phone, Play, Plus, Sticker, UserRound } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { AvatarRomana } from './AvatarRomana'
 
@@ -21,7 +21,7 @@ interface Props {
 
 function BarraDeStatus({ hora }: { hora: string }) {
   return (
-    <div aria-hidden className="flex items-center justify-between bg-[#008069] px-6 pb-1 pt-2.5 text-[0.72rem] font-semibold text-white">
+    <div aria-hidden className="flex items-center justify-between bg-[#F6F3EF] px-6 pb-1 pt-3 text-[0.78rem] font-semibold text-black">
       <span>{hora}</span>
       <span className="flex items-center gap-1.5">
         <svg viewBox="0 0 18 12" className="h-2.5 w-4" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
@@ -40,19 +40,18 @@ export function TelaWhatsApp({ negocio, status, hora = '23:14', children, rodape
         <span aria-hidden className="absolute left-1/2 top-[0.95rem] z-20 h-[1.35rem] w-[5.5rem] -translate-x-1/2 rounded-full bg-[#0A0F16]" />
         <div className="relative flex flex-col overflow-hidden rounded-[2.15rem] bg-white">
           <BarraDeStatus hora={hora} />
-          {/* cabeçalho da conversa */}
-          <div className="flex items-center gap-2 bg-[#008069] px-2 pb-2.5 pt-1.5 text-white">
-            <ChevronLeft aria-hidden className="size-5 shrink-0 opacity-90" />
-            <AvatarRomana tamanho={38} />
+          {/* cabeçalho da conversa, como no WhatsApp do iPhone */}
+          <div className="flex items-center gap-2 bg-[#F6F3EF] px-2.5 pb-2.5 pt-1.5 text-black">
+            <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.12)]"><ChevronLeft className="size-5" /></span>
+            <AvatarRomana tamanho={36} className="ring-0!" />
             <div className="min-w-0 flex-1 leading-tight">
               <p className="flex items-center gap-1 truncate text-[0.95rem] font-semibold">
-                <span className="truncate">{negocio}</span>
+                <span className="truncate">{negocio.replace(/ \(exemplo\)$/, '')}</span>
                 <svg aria-label="Conta comercial" role="img" viewBox="0 0 20 20" className="size-3.5 shrink-0"><path fill="#25D366" d="M10 0l2.4 2.1 3.2-.3.7 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.7 3.1-3.2-.3L10 20l-2.4-2.1-3.2.3-.7-3.1-2.8-1.6 1.2-3-1.2-3 2.8-1.6.7-3.1 3.2.3z" /><path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </p>
-              <p className="truncate text-[0.74rem] text-white/85" aria-live={ariaLive}>{status}</p>
+              <p className="truncate text-[0.72rem] text-[#667781]" aria-live={ariaLive}>{status}</p>
             </div>
-            <Video aria-hidden className="size-5 shrink-0 opacity-90" />
-            <Phone aria-hidden className="ml-3 mr-1 size-[1.1rem] shrink-0 opacity-90" />
+            <span aria-hidden className="flex h-9 shrink-0 items-center gap-0.5 rounded-full bg-white px-3 shadow-[0_1px_3px_rgb(0_0_0/0.12)]"><Phone className="size-4" /><ChevronDown className="size-3" /></span>
           </div>
           {/* conversa */}
           <div className={`papel-whatsapp relative flex flex-col justify-end overflow-hidden px-2.5 py-3 ${alturaConversa}`}>
@@ -60,14 +59,11 @@ export function TelaWhatsApp({ negocio, status, hora = '23:14', children, rodape
           </div>
           {/* rodapé */}
           {rodape ?? (
-            <div aria-hidden className="flex items-center gap-1.5 bg-[#F0F2F5] px-2 py-2">
-              <div className="flex flex-1 items-center gap-2 rounded-full bg-white px-3 py-2 text-[0.85rem] text-[#8696A0]">
-                <Smile className="size-5" />
-                <span className="flex-1">Mensagem</span>
-                <Paperclip className="size-[1.1rem] -rotate-45" />
-                <Camera className="size-5" />
-              </div>
-              <span className="grid size-10 place-items-center rounded-full bg-[#00A884] text-white"><Mic className="size-5" /></span>
+            <div aria-hidden className="flex items-center gap-1.5 bg-[#F6F3EF] px-2 pb-4 pt-2 text-[#111B21]">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.12)]"><Plus className="size-5" /></span>
+              <div className="flex h-9 flex-1 items-center justify-end rounded-full bg-white px-3 shadow-[0_1px_3px_rgb(0_0_0/0.12)]"><Sticker className="size-[1.1rem] text-[#3B4A54]" /></div>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.12)]"><Camera className="size-[1.1rem]" /></span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#1DAA61] text-white"><Mic className="size-[1.1rem]" /></span>
             </div>
           )}
         </div>
@@ -86,6 +82,8 @@ function Lido() {
 }
 
 interface BalaoProps {
+  /** Mensagem de áudio: a duração (ex.: "0:04"); o texto vira a transcrição */
+  audio?: string
   lado: 'entrada' | 'saida'
   hora: string
   quem: string
@@ -95,15 +93,26 @@ interface BalaoProps {
 }
 
 /** Balão no formato do WhatsApp, com a "pontinha" e a hora no canto */
-export function BalaoWhatsApp({ lado, hora, quem, children, equipe }: BalaoProps) {
+export function BalaoWhatsApp({ lado, hora, quem, children, equipe, audio }: BalaoProps) {
   const saida = lado === 'saida'
   return (
-    <div className={`relative max-w-[84%] rounded-lg px-2.5 pb-1.5 pt-1.5 text-[0.86rem] leading-snug text-[#111B21] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)] ${saida ? 'self-end rounded-tr-none bg-[#D9FDD3]' : 'self-start rounded-tl-none bg-white'}`}>
-      <span aria-hidden className={`absolute top-0 size-0 border-t-[9px] ${saida ? '-right-2 border-r-[9px] border-t-[#D9FDD3] border-r-transparent' : '-left-2 border-l-[9px] border-t-white border-l-transparent'}`} />
+    <div className={`relative max-w-[84%] rounded-[1.1rem] px-3 pb-1.5 pt-2 text-[0.88rem] leading-snug text-[#111B21] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)] ${saida ? 'self-end rounded-br-[0.3rem] bg-[#DCF8C6]' : 'self-start rounded-bl-[0.3rem] bg-white'}`}>
       {equipe && <span className="mb-0.5 block text-[0.74rem] font-bold text-terracota-texto">Equipe do negócio</span>}
-      {!saida && !equipe && <span className="mb-0.5 block text-[0.74rem] font-bold text-[#0A7E8C]">Romana · assistente virtual</span>}
-      <span className="sr-only">{quem}, às {hora}: </span>
-      <span className="whitespace-pre-line">{children}</span>
+      <span className="sr-only">{quem}{audio ? ' mandou um áudio' : ''}, às {hora}: </span>
+      {audio ? (
+        <>
+          <span aria-hidden className="flex items-center gap-2.5 py-0.5">
+            <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[#CFD8DC] text-white"><UserRound className="size-6" /><Mic className="absolute -bottom-0.5 -right-1 size-4 text-[#1DAA61]" /></span>
+            <Play className="size-5 shrink-0 fill-[#54656F] text-[#54656F]" />
+            <span className="flex h-6 items-center gap-[2px]">
+              <span className="mr-1 size-2.5 rounded-full bg-[#1DAA61]" />
+              {[3, 6, 9, 5, 12, 16, 10, 7, 14, 18, 11, 8, 15, 12, 6, 9, 13, 7, 4, 8, 5, 3].map((h, i) => <span key={i} className="w-[2px] rounded-full bg-[#7C9A87]" style={{ height: h }} />)}
+            </span>
+          </span>
+          <span aria-hidden className="block pl-[3.6rem] text-[0.66rem] text-[#667781]">{audio}</span>
+          <span className="mt-1 block border-t border-black/5 pt-1 text-[0.76rem] italic text-[#54656F]"><span className="not-italic font-semibold">Transcrição: </span>{children}</span>
+        </>
+      ) : <span className="whitespace-pre-line">{children}</span>}
       <span aria-hidden className="float-right ml-2 mt-1.5 translate-y-0.5 text-[0.66rem] text-[#667781]">{hora}{saida && <Lido />}</span>
     </div>
   )
@@ -111,13 +120,13 @@ export function BalaoWhatsApp({ lado, hora, quem, children, equipe }: BalaoProps
 
 /** Etiqueta de dia no meio da conversa (ex.: "SEXTA") */
 export function EtiquetaDia({ children }: { children: ReactNode }) {
-  return <span className="my-1 self-center rounded-md bg-white/90 px-2.5 py-1 text-[0.7rem] font-medium uppercase tracking-wide text-[#54656F] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]">{children}</span>
+  return <span className="my-1.5 self-center rounded-full bg-white px-5 py-1 text-[0.72rem] font-semibold capitalize text-[#111B21] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]">{children}</span>
 }
 
 /** Bolinha de "digitando…" do lado da Romana */
 export function Digitando() {
   return (
-    <div className="digitando relative self-start rounded-lg rounded-tl-none bg-white px-3 py-2.5 shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]" aria-hidden>
+    <div className="digitando relative self-start rounded-[1.1rem] rounded-bl-[0.3rem] bg-white px-3 py-2.5 shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]" aria-hidden>
       <span /><span /><span />
     </div>
   )

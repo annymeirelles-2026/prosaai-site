@@ -99,6 +99,7 @@ export function DemoRamos() {
                         lado={m.autor === 'cliente' ? 'saida' : 'entrada'}
                         hora={m.hora}
                         equipe={m.autor === 'equipe'}
+                        audio={m.audio}
                         quem={m.autor === 'cliente' ? 'Cliente' : m.autor === 'equipe' ? `Pessoa da equipe, ${ramo.negocio}` : 'Romana'}
                       >
                         {m.texto}
@@ -109,20 +110,21 @@ export function DemoRamos() {
                 </AnimatePresence>
               </div>
             </TelaWhatsApp>
-            {/* selos flutuantes, só em telas largas */}
-            {foraDoHorario && (
-              <span aria-hidden className="vidro flutuar absolute -left-12 top-32 hidden items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-linho xl:flex">
-                <Moon className="size-4 text-turquesa" />Chegou às {ramo.mensagens[0].hora}, com tudo fechado
-              </span>
-            )}
-            <span aria-hidden className="vidro flutuar absolute -right-10 bottom-32 hidden items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-linho [animation-delay:1.2s] xl:flex">
-              <Zap className="size-4 text-terracota" />Respondeu no mesmo minuto
-            </span>
           </div>
         </div>
 
         {/* bastidores, como um terminal */}
         <div className="flex flex-col gap-5">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {foraDoHorario && (
+              <p className="vidro flex items-center gap-2.5 rounded-xl px-3.5 py-3 text-[0.85rem] font-semibold text-linho">
+                <Moon aria-hidden className="size-5 shrink-0 text-turquesa" />Chegou às {ramo.mensagens[0].hora}, com tudo fechado
+              </p>
+            )}
+            <p className="vidro flex items-center gap-2.5 rounded-xl px-3.5 py-3 text-[0.85rem] font-semibold text-linho">
+              <Zap aria-hidden className="size-5 shrink-0 text-terracota" />Respondeu no mesmo minuto
+            </p>
+          </div>
           <div className="vidro overflow-hidden rounded-2xl">
             <div className="flex items-center gap-2 border-b border-turquesa/15 px-4 py-2.5">
               <span aria-hidden className="flex gap-1.5"><span className="size-2.5 rounded-full bg-[#FF5F57]" /><span className="size-2.5 rounded-full bg-[#FEBC2E]" /><span className="size-2.5 rounded-full bg-[#28C840]" /></span>

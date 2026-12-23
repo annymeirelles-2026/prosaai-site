@@ -4,9 +4,9 @@ import { BotaoContato } from './BotaoContato'
 import { Marca } from './Marca'
 
 const links = [
-  { href: '#romana-atendendo', texto: 'Veja a Romana' },
+  { href: '#romana-atendendo', texto: 'A Romana' },
   { href: '#seu-agente', texto: 'Seu agente de IA' },
-  { href: '#simulador', texto: 'Converse com a Romana' },
+  { href: '#simulador', texto: 'Simulador' },
   { href: '#painel', texto: 'Quanto você perde' },
   { href: '#perguntas', texto: 'Perguntas' },
 ]
@@ -30,13 +30,13 @@ export function Cabecalho() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#inicio" className="flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight">
           <Marca claro />
-          <span className="max-[400px]:sr-only">Prosa Aí</span>
+          <span className="whitespace-nowrap max-[400px]:sr-only">Prosa Aí</span>
         </a>
         <nav aria-label="Seções do site" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className={`inline-flex min-h-11 items-center rounded-full px-4 transition-colors duration-150 text-linho/80 hover:bg-linho/10 hover:text-linho`}>{l.texto}</a>
+                <a href={l.href} className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3.5 transition-colors duration-150 text-linho/80 hover:bg-linho/10 hover:text-linho`}>{l.texto}</a>
               </li>
             ))}
           </ul>

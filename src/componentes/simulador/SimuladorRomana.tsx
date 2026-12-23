@@ -38,7 +38,7 @@ export function SimuladorRomana() {
   const trocar = (id: string) => { setSegId(id); setHistorico([]); setRespondendo(false) }
 
   const rodape = (
-    <div className="bg-[#F0F2F5] px-2.5 pb-3 pt-2.5">
+    <div className="bg-[#F6F3EF] px-2.5 pb-4 pt-2.5">
       <p className="mb-2 px-1 text-[0.72rem] font-semibold text-[#54656F]">Toque numa pergunta</p>
       <ul className="flex flex-wrap gap-1.5">
         {seg.perguntas.map((p) => (
@@ -89,7 +89,7 @@ export function SimuladorRomana() {
           <div className="relative">
             <TelaWhatsApp negocio={seg.negocio} hora={historico.at(-1)?.hora ?? '10:30'} status={respondendo ? 'digitando…' : 'online'} rodape={rodape} alturaConversa="h-[22rem]" rotulo={`Simulador de conversa com a Romana, ${seg.negocio}`}>
               <div className="flex flex-col gap-1.5" aria-live="polite">
-                <EtiquetaDia>hoje</EtiquetaDia>
+                <EtiquetaDia>Hoje</EtiquetaDia>
                 <BalaoWhatsApp lado="entrada" hora="10:30" quem="Romana">
                   {`Oi! Sou a Romana, assistente virtual da ${seg.negocio.replace(' (exemplo)', '')}, e uso inteligência artificial. Como posso ajudar?`}
                 </BalaoWhatsApp>

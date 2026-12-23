@@ -32,6 +32,18 @@ export function Pacote() {
       titulo="Seu agente de IA no WhatsApp."
       texto={<p>Não é só um robô ligado no WhatsApp. É uma atendente virtual treinada com o jeito do seu negócio, para quem faz tudo sozinho ou com uma equipe pequena.</p>}
     >
+      <div className="mb-8 flex flex-col items-center gap-5 overflow-hidden rounded-cartao bg-gradient-to-br from-noite via-noite-2 to-petroleo-escuro p-6 text-linho sm:flex-row sm:p-8">
+        <div className="relative shrink-0">
+          <AvatarRomana tamanho={120} className="ring-4 ring-turquesa/40" />
+          <span aria-hidden className="ponto-online absolute bottom-2 right-2 size-4! ring-4 ring-noite" />
+        </div>
+        <div className="text-center sm:text-left">
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-turquesa-claro/80">assistente virtual · Prosa Aí</p>
+          <p className="mt-2 text-titulo-3 font-bold">Oi, eu sou a Romana.</p>
+          <p className="mt-2 max-w-[56ch] text-areia/85">Atendo no WhatsApp do seu negócio com o seu jeito de falar. Respondo o que se repete, marco e lembro horários, e chamo você quando o assunto pede uma pessoa. E sempre aviso que sou inteligência artificial.</p>
+        </div>
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         {itens.map(({ icone: Icone, titulo, texto, link }) => (
           <div key={titulo} className="group relative overflow-hidden rounded-cartao border border-borda bg-white p-6 shadow-[0_1px_2px_rgb(4_29_51/0.04)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgb(10_92_142/0.45)]">

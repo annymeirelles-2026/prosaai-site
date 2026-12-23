@@ -63,7 +63,7 @@ export function Hero() {
             <BotaoLink href="#painel" variante="claro" icone={<Calculator aria-hidden className="size-5" />}>Calcular quanto você perde</BotaoLink>
             {temVideo && <VideoLeve />}
           </div>
-          <ul className="mt-8 grid gap-2.5 text-[0.9rem] text-areia/85 sm:grid-cols-3 sm:gap-4">
+          <ul className="mt-8 hidden gap-2.5 text-[0.9rem] text-areia/85 sm:grid sm:grid-cols-3 sm:gap-4">
             {selos.map(({ icone: Icone, texto }) => (
               <li key={texto} className="flex items-start gap-2"><Icone aria-hidden className="mt-0.5 size-4 shrink-0 text-turquesa" />{texto}</li>
             ))}

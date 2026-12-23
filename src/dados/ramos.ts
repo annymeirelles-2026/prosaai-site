@@ -9,6 +9,8 @@ export interface Mensagem {
   hora: string
   dia?: string
   texto: string
+  /** Mensagem de áudio: duração; o texto vira a transcrição mostrada */
+  audio?: string
   /** O que o fluxo faz nos bastidores quando esta mensagem sai */
   bastidor?: string
 }
@@ -46,8 +48,8 @@ export const ramos: Ramo[] = [
     expediente: [9, 19],
     resumo: 'Agendamento às 21h40 e lembrete na véspera, sem a dona parar o atendimento.',
     mensagens: [
-      { autor: 'cliente', hora: '21:40', texto: 'Oi! Tem horário pra escova no sábado?' },
-      { autor: 'romana', hora: '21:40', texto: 'Oi! Sou a Romana, assistente virtual da Rita, e uso inteligência artificial. A escova leva cerca de 1 hora e custa R$ 70. No sábado a Rita tem 9h, 11h ou 15h. Qual fica melhor?', bastidor: 'Horários livres conferidos na agenda da Rita' },
+      { autor: 'cliente', hora: '21:40', audio: '0:04', texto: 'Oi! Tem horário pra escova no sábado?' },
+      { autor: 'romana', hora: '21:40', texto: 'Oi! Sou a Romana, assistente virtual da Rita, e uso inteligência artificial. Ouvi seu áudio: a escova leva cerca de 1 hora e custa R$ 70. No sábado a Rita tem 9h, 11h ou 15h. Qual fica melhor?', bastidor: 'Áudio transcrito e horários livres conferidos na agenda da Rita' },
       { autor: 'cliente', hora: '21:41', texto: '11h' },
       { autor: 'romana', hora: '21:41', texto: 'Marquei: escova, sábado às 11h. Na sexta eu te mando um lembrete para confirmar.', bastidor: 'Horário reservado na agenda' },
       { autor: 'romana', hora: '18:00', dia: 'sexta', texto: 'Oi, Ana! Amanhã às 11h tem escova com a Rita. Responda 1 para confirmar ou 2 para remarcar.', bastidor: 'Lembrete de véspera enviado' },
