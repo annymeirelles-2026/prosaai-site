@@ -131,7 +131,7 @@ export function Financas() {
         <ul className="mt-4 grid gap-3 md:grid-cols-3">
           {planilhas.map((p) => (
             <li key={p.arquivo}>
-              <a href={`./planilhas/${p.arquivo}`} download className="group flex min-h-16 items-start gap-3 rounded-peca border border-borda bg-linho px-4 py-3 transition-colors hover:border-petroleo">
+              <a href={`/planilhas/${p.arquivo}`} download className="group flex min-h-16 items-start gap-3 rounded-peca border border-borda bg-linho px-4 py-3 transition-colors hover:border-petroleo">
                 <Download aria-hidden className="mt-1 size-5 shrink-0 text-petroleo" />
                 <span><span className="block font-semibold text-petroleo-escuro group-hover:underline">{p.nome}</span><span className="block text-sm text-grafite-suave">{p.faz}</span></span>
               </a>
