@@ -11,6 +11,8 @@ interface Props {
   lateral?: ReactNode
   /** Chamada curta no fim da seção: a pergunta e de onde veio o clique */
   chamada?: { pergunta: string; origem: string }
+  /** Etiqueta curta acima do título, em letra de código (ex.: "01 · o problema") */
+  rotulo?: string
 }
 
 const fundos = {
@@ -19,13 +21,17 @@ const fundos = {
   noite: 'escuro bg-noite text-linho',
 }
 
-export function Secao({ id, titulo, texto, children, fundo = 'linho', lateral, chamada }: Props) {
+export function Secao({ id, titulo, texto, children, fundo = 'linho', lateral, chamada, rotulo }: Props) {
   const escuro = fundo === 'noite'
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className={`${fundos[fundo]} py-20 md:py-28`}>
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id={id} aria-labelledby={`${id}-titulo`} className={`${fundos[fundo]} relative overflow-hidden py-20 md:py-28`}>
+      {/* grade fina ao fundo: sinal de tecnologia */}
+      <div aria-hidden className={`pointer-events-none absolute inset-0 ${escuro ? 'fundo-grade' : 'fundo-grade-claro'}`} />
+      {escuro && <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-turquesa/10 blur-3xl" />}
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <header className="mb-12 grid gap-6 md:mb-16 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div className="max-w-3xl">
+            {rotulo && <p className={`mb-3 font-mono text-[0.72rem] uppercase tracking-[0.18em] ${escuro ? 'text-turquesa-claro/80' : 'text-petroleo'}`}>{rotulo}</p>}
             <h2 id={`${id}-titulo`} className={`text-titulo-2 font-bold ${escuro ? 'text-linho' : 'text-petroleo-escuro'}`}>{titulo}</h2>
             {texto && <div className={`mt-5 max-w-[62ch] text-destaque leading-relaxed ${escuro ? 'text-areia/80' : 'text-grafite-suave'}`}>{texto}</div>}
           </div>

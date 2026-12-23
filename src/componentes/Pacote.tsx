@@ -1,12 +1,13 @@
-import { BarChart3, CheckCircle2, GraduationCap, MessageCircle, Wallet } from 'lucide-react'
+import { ArrowRight, BarChart3, CheckCircle2, GraduationCap, MessageCircle, Wallet } from 'lucide-react'
+import { AvatarRomana } from './comum/AvatarRomana'
 import { BotaoContato } from './comum/BotaoContato'
 import { Secao } from './comum/Secao'
 
 const itens = [
-  { icone: MessageCircle, titulo: 'Atendente no WhatsApp', texto: 'A Romana, com o jeito do seu negócio: responde, marca, confirma, lembra e chama você quando precisa de uma pessoa.' },
+  { icone: MessageCircle, titulo: 'Atendente no seu WhatsApp', texto: 'A Romana, com o jeito do seu negócio: responde, marca, confirma, lembra e chama você quando precisa de uma pessoa.' },
   { icone: BarChart3, titulo: 'Relatório todo mês', texto: 'Conversas atendidas, quantas chegaram fora do horário, o que mais perguntaram e a nota de quem respondeu a pesquisa.' },
-  { icone: Wallet, titulo: 'Ferramentas financeiras', texto: 'Preço do serviço, caixa do mês e controle de clientes, para o atendimento virar lucro de verdade.' },
   { icone: GraduationCap, titulo: 'Treinamento de atendimento', texto: 'Um treino curto para você e sua equipe atenderem melhor os casos que a Romana passa para vocês.' },
+  { icone: Wallet, titulo: 'Ferramentas financeiras', texto: 'Preço do serviço e caixa do mês, para o atendimento virar lucro de verdade.', link: { href: '/ferramentas/', texto: 'Experimentar grátis' } },
 ]
 
 const passos = [
@@ -25,34 +26,45 @@ const garantias = [
 
 export function Pacote() {
   return (
-    <Secao id="pacote" titulo="O que vem no pacote." texto={<p>Não é só um robô ligado no WhatsApp. É o atendimento organizado de ponta a ponta, para quem faz tudo sozinho ou com uma equipe pequena.</p>}>
-      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-        {itens.map(({ icone: Icone, titulo, texto }) => (
-          <div key={titulo} className="flex gap-5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-petroleo text-linho"><Icone aria-hidden className="size-6" /></span>
-            <div>
-              <h3 className="text-titulo-3 font-bold text-petroleo-escuro">{titulo}</h3>
-              <p className="mt-2 text-grafite-suave">{texto}</p>
-            </div>
+    <Secao
+      id="seu-agente"
+      rotulo="seu agente de IA"
+      titulo="Seu agente de IA no WhatsApp."
+      texto={<p>Não é só um robô ligado no WhatsApp. É uma atendente virtual treinada com o jeito do seu negócio, para quem faz tudo sozinho ou com uma equipe pequena.</p>}
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        {itens.map(({ icone: Icone, titulo, texto, link }) => (
+          <div key={titulo} className="group relative overflow-hidden rounded-cartao border border-borda bg-white p-6 shadow-[0_1px_2px_rgb(4_29_51/0.04)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgb(10_92_142/0.45)]">
+            <div aria-hidden className="absolute -right-10 -top-10 size-32 rounded-full bg-gradient-to-br from-turquesa/20 to-petroleo/5 transition-transform duration-300 group-hover:scale-110" />
+            <span className="relative grid size-12 place-items-center rounded-xl bg-gradient-to-br from-petroleo to-noite text-linho shadow-[0_8px_20px_-8px_rgb(10_92_142/0.7)]"><Icone aria-hidden className="size-6" /></span>
+            <h3 className="relative mt-5 text-titulo-3 font-bold text-petroleo-escuro">{titulo}</h3>
+            <p className="relative mt-2 text-grafite-suave">{texto}</p>
+            {link && <a href={link.href} className="relative mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-petroleo underline-offset-4 hover:underline">{link.texto}<ArrowRight aria-hidden className="size-4" /></a>}
           </div>
         ))}
       </div>
 
-      <h3 className="mt-20 text-titulo-3 font-bold text-petroleo-escuro">Como começa</h3>
-      <ol className="mt-6 grid gap-6 border-t-2 border-petroleo pt-6 md:grid-cols-4">
+      <div className="mt-20 flex items-center gap-3">
+        <AvatarRomana tamanho={44} />
+        <h3 className="text-titulo-3 font-bold text-petroleo-escuro">Como o seu agente entra no ar</h3>
+      </div>
+      <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
+        <span aria-hidden className="absolute left-5 top-5 hidden h-0.5 w-[calc(100%-2.5rem)] bg-gradient-to-r from-turquesa via-petroleo to-terracota md:block" />
         {passos.map((p, i) => (
-          <li key={p.titulo}>
-            <span className="text-sm font-bold text-terracota-texto">Passo {i + 1}</span>
-            <p className="mt-1 font-semibold text-grafite">{p.titulo}</p>
-            <p className="mt-1 text-grafite-suave">{p.texto}</p>
+          <li key={p.titulo} className="relative flex gap-4 md:block">
+            <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-noite font-mono text-sm font-bold text-turquesa ring-4 ring-linho">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p className="font-semibold text-grafite md:mt-4">{p.titulo}</p>
+              <p className="mt-1 text-grafite-suave">{p.texto}</p>
+            </div>
           </li>
         ))}
       </ol>
 
-      <div className="mt-14 grid gap-8 rounded-cartao border border-borda bg-white p-6 sm:p-8 md:grid-cols-[minmax(0,1.3fr)_auto] md:items-center">
+      <div className="mt-14 grid gap-8 rounded-cartao bg-gradient-to-br from-noite to-petroleo-escuro p-6 text-linho sm:p-8 md:grid-cols-[minmax(0,1.3fr)_auto] md:items-center">
         <ul className="grid gap-3 sm:grid-cols-2">
           {garantias.map((g) => (
-            <li key={g} className="flex gap-2 text-grafite"><CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-petroleo" />{g}</li>
+            <li key={g} className="flex gap-2"><CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-turquesa" />{g}</li>
           ))}
         </ul>
         <BotaoContato origem="pacote" className="w-full md:w-auto" />

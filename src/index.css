@@ -2,22 +2,28 @@
 
 /* Paleta, fonte e escala. Os mesmos valores de cor estão em src/lib/paleta.ts. */
 @theme {
-  --color-areia: #F5EFE6;
-  --color-linho: #FAF7F2;
-  --color-petroleo: #1B4D4B;
-  --color-petroleo-escuro: #123533;
-  --color-noite: #0E2A29;
-  --color-petroleo-claro: #E3ECEA;
+  /* Versão azul (dez/2026): o mar da Região dos Lagos. Os nomes antigos ficaram para não mexer em todo o código:
+     "petroleo" agora é o azul do mar, "noite" é o azul profundo. */
+  --color-areia: #F3EEE4;
+  --color-linho: #F6F9FC;
+  --color-petroleo: #0A5C8E;
+  --color-petroleo-escuro: #073F63;
+  --color-noite: #041D33;
+  --color-noite-2: #072A47;
+  --color-petroleo-claro: #E1F0FA;
+  --color-turquesa: #2BC8DA;
+  --color-turquesa-claro: #9BE7F0;
   --color-terracota: #C87D55;
   --color-terracota-texto: #9A5332;
   --color-terracota-claro: #F3E1D6;
-  --color-grafite: #1E242B;
-  --color-grafite-suave: #4B535C;
-  --color-cinza-linha: #6B7177;
-  --color-borda: #E4DACB;
-  --color-borda-noite: #2C4A48;
+  --color-grafite: #13202C;
+  --color-grafite-suave: #43515E;
+  --color-cinza-linha: #63707C;
+  --color-borda: #D8E4EE;
+  --color-borda-noite: #1B4466;
 
   --font-sans: "Schibsted Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
 
   /* Escala tipográfica: 14 / 17 / 20 / 24 / 32-44 / 40-76 */
   --text-legenda: 0.875rem;
@@ -67,3 +73,55 @@
 /* Em fundos escuros, o anel de foco fica terracota; nos claros, petróleo (contraste acima de 3:1 nos dois) */
 :focus-visible { outline-color: var(--color-petroleo); }
 .escuro :focus-visible { outline-color: var(--color-terracota); }
+
+
+/* ---------- Signos de tecnologia (versão azul) ---------- */
+/* Grade fina, como papel de engenharia, que some nas bordas */
+.fundo-grade {
+  background-image:
+    linear-gradient(to right, rgb(155 231 240 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(155 231 240 / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+.fundo-grade-claro {
+  background-image:
+    linear-gradient(to right, rgb(10 92 142 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 92 142 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 25%, transparent 70%);
+}
+/* Fundo do topo: mar profundo com brilho turquesa */
+.fundo-mar {
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgb(43 200 218 / 0.22), transparent 60%),
+    radial-gradient(40rem 25rem at 0% 100%, rgb(10 92 142 / 0.55), transparent 65%),
+    linear-gradient(180deg, #041D33 0%, #06294A 100%);
+}
+/* Cartão de vidro sobre fundo escuro */
+.vidro {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03));
+  border: 1px solid rgb(155 231 240 / 0.16);
+  backdrop-filter: blur(10px);
+}
+.texto-brilho {
+  background: linear-gradient(90deg, #9BE7F0, #2BC8DA 45%, #F0B48F);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* Ponto "online" que pulsa */
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); } 70% { box-shadow: 0 0 0 10px rgb(37 211 102 / 0); } 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); } }
+.ponto-online { width: 8px; height: 8px; border-radius: 999px; background: #25D366; animation: pulso 2s infinite; }
+/* Três pontinhos de "digitando" */
+@keyframes pontinho { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.digitando span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 999px; background: #8696A0; animation: pontinho 1.2s infinite; }
+.digitando span:nth-child(2) { animation-delay: .15s; }
+.digitando span:nth-child(3) { animation-delay: .3s; }
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.flutuar { animation: flutuar 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ponto-online, .digitando span, .flutuar { animation: none; } }
+
+/* Papel de parede do WhatsApp: bege com desenhos bem leves (feito aqui, sem imagem de fora) */
+.papel-whatsapp {
+  background-color: #EFEAE2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9D1C4' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 20c6-6 14-6 20 0'/%3E%3Ccircle cx='86' cy='18' r='6'/%3E%3Cpath d='M60 52l6 6 10-12'/%3E%3Cpath d='M18 78h18M27 69v18'/%3E%3Cpath d='M84 80c4-8 14-8 18 0-4 8-14 8-18 0z'/%3E%3Cpath d='M44 104c4-4 8-4 12 0s8 4 12 0'/%3E%3Crect x='96' y='98' width='12' height='10' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+}

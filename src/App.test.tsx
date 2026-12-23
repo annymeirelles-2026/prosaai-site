@@ -7,7 +7,7 @@ describe('página completa', () => {
   const html = renderToString(<App />)
 
   it('renderiza todas as seções', () => {
-    for (const id of ['inicio', 'dor', 'relatorio', 'painel', 'simulador', 'podcast', 'financas', 'pacote', 'como-funciona', 'seguranca', 'perguntas', 'conversar']) {
+    for (const id of ['inicio', 'dor', 'relatorio', 'painel', 'simulador', 'podcast', 'seu-agente', 'como-funciona', 'seguranca', 'perguntas', 'conversar']) {
       expect(html).toContain(`id="${id}"`)
     }
   })

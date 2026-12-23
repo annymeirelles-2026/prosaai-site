@@ -5,7 +5,6 @@ import { BotaoFlutuante } from './componentes/comum/BotaoFlutuante'
 import { Cabecalho } from './componentes/comum/Cabecalho'
 import { Rodape } from './componentes/comum/Rodape'
 import { Dor } from './componentes/Dor'
-import { Financas } from './componentes/Financas'
 import { Hero } from './componentes/hero/Hero'
 import { Pacote } from './componentes/Pacote'
 import { PainelRetorno } from './componentes/painel/PainelRetorno'
@@ -16,7 +15,8 @@ import { Seguranca } from './componentes/Seguranca'
 import { SimuladorRomana } from './componentes/simulador/SimuladorRomana'
 import { ProvedorDiagnostico } from './contexto/Diagnostico'
 
-// Ordem da versão 4: a da versão 3, com "Ouça a equipe" depois da demonstração e as perguntas frequentes antes da chamada final.
+// Ordem da versão azul (dez/2026): conversa em WhatsApp no topo, depois o problema, o seu agente de IA, o simulador e os números.
+// As ferramentas financeiras saíram da página principal e ficam em /ferramentas/.
 export default function App() {
   return (
     // reducedMotion="user": quem pede menos movimento no sistema vê a página sem animações
@@ -26,14 +26,13 @@ export default function App() {
         <main id="conteudo">
           <Hero />
           <Dor />
+          <Pacote />
+          <SimuladorRomana />
           <RelatorioMes />
           <PainelRetorno />
-          <SimuladorRomana />
-          <Podcast />
-          <Financas />
-          <Pacote />
           <MapaArquitetura />
           <Seguranca />
+          <Podcast />
           <Perguntas />
           <ChamadaFinal />
         </main>

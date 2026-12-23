@@ -9,6 +9,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2020',
+    // Duas páginas: o site (index.html) e as ferramentas financeiras (ferramentas/index.html)
+    rollupOptions: { input: { principal: 'index.html', ferramentas: 'ferramentas/index.html' } },
   },
   test: { environment: 'node', include: ['src/**/*.test.ts', 'src/**/*.test.tsx'] },
 })

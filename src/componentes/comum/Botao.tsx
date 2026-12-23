@@ -10,7 +10,7 @@ const variantes: Record<Variante, string> = {
   // Terracota com texto grafite: 4,9:1 de contraste
   principal: 'bg-terracota text-grafite enabled:hover:bg-[#D69069] [&:is(a)]:hover:bg-[#D69069]',
   secundario: 'border-2 border-petroleo text-petroleo enabled:hover:bg-petroleo enabled:hover:text-linho [&:is(a)]:hover:bg-petroleo [&:is(a)]:hover:text-linho',
-  claro: 'border-2 border-linho/40 text-linho enabled:hover:border-linho enabled:hover:bg-linho/10 [&:is(a)]:hover:border-linho',
+  claro: 'border-2 border-turquesa-claro/40 text-linho enabled:hover:border-linho enabled:hover:bg-linho/10 [&:is(a)]:hover:border-linho',
 }
 
 interface Comum { variante?: Variante; carregando?: boolean; icone?: ReactNode; children: ReactNode }

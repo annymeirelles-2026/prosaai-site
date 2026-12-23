@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { BellRing, BookOpen, CalendarCheck, Database, MessageSquareDashed, PauseCircle, ShieldCheck, UserRound } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { BellRing, BookOpen, CalendarCheck, Database, PauseCircle, ShieldCheck, UserRound } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { segmentos, type Pergunta, type TipoBastidor } from '../../dados/simulador'
 import { Secao } from '../comum/Secao'
+import { BalaoWhatsApp, Digitando, EtiquetaDia, TelaWhatsApp } from '../comum/TelaWhatsApp'
 
 const icones: Record<TipoBastidor, ReactNode> = {
   base: <BookOpen aria-hidden className="size-4" />,
@@ -14,19 +15,57 @@ const icones: Record<TipoBastidor, ReactNode> = {
   consentimento: <ShieldCheck aria-hidden className="size-4" />,
 }
 
+const horaAgora = () => {
+  const d = new Date()
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+/** Simulador em tela de WhatsApp: a pessoa toca numa pergunta e vê a Romana responder. Respostas prontas, sem IA. */
 export function SimuladorRomana() {
   const [segId, setSegId] = useState(segmentos[0].id)
-  const [escolhida, setEscolhida] = useState<Pergunta | null>(null)
+  const [historico, setHistorico] = useState<{ p: Pergunta; hora: string }[]>([])
+  const [respondendo, setRespondendo] = useState(false)
   const seg = segmentos.find((s) => s.id === segId)!
+  const ultima = historico.at(-1)?.p ?? null
+
+  useEffect(() => {
+    if (!respondendo) return
+    const t = setTimeout(() => setRespondendo(false), 900)
+    return () => clearTimeout(t)
+  }, [respondendo, historico.length])
+
+  const perguntar = (p: Pergunta) => { setHistorico((h) => [...h, { p, hora: horaAgora() }].slice(-3)); setRespondendo(true) }
+  const trocar = (id: string) => { setSegId(id); setHistorico([]); setRespondendo(false) }
+
+  const rodape = (
+    <div className="bg-[#F0F2F5] px-2.5 pb-3 pt-2.5">
+      <p className="mb-2 px-1 text-[0.72rem] font-semibold text-[#54656F]">Toque numa pergunta</p>
+      <ul className="flex flex-wrap gap-1.5">
+        {seg.perguntas.map((p) => (
+          <li key={p.id}>
+            <button
+              type="button"
+              onClick={() => perguntar(p)}
+              disabled={respondendo}
+              className="min-h-10 rounded-full border border-[#D1D7DB] bg-white px-3 py-1.5 text-left text-[0.8rem] font-medium text-[#008069] shadow-[0_1px_0.5px_rgb(11_20_26/0.1)] transition-colors hover:bg-[#E7FCE3] disabled:opacity-60"
+            >
+              {p.pergunta}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 
   return (
     <Secao
       id="simulador"
+      fundo="noite"
       chamada={{ pergunta: 'Quer a Romana no WhatsApp do seu negócio?', origem: 'simulador' }}
-      titulo="Converse com a Romana: escolha um negócio e faça uma pergunta."
-      texto={<p>A Romana é a agente de atendimento da Prosa Aí. Aqui ela responde com roteiros prontos, escritos para mostrar o comportamento: nenhuma inteligência artificial é chamada nesta página e os negócios são fictícios.</p>}
+      titulo="Converse com a Romana."
+      texto={<p>Escolha um tipo de negócio e toque numa pergunta, como faria um cliente. Aqui as respostas são roteiros prontos, para mostrar como ela se comporta: nenhuma inteligência artificial é chamada nesta página e os negócios são fictícios.</p>}
     >
-      <div role="tablist" aria-label="Tipo de negócio" className="mb-6 flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Tipo de negócio" className="mb-8 flex flex-wrap gap-2">
         {segmentos.map((s) => (
           <button
             key={s.id}
@@ -35,74 +74,66 @@ export function SimuladorRomana() {
             id={`aba-${s.id}`}
             aria-selected={s.id === segId}
             aria-controls="painel-simulador"
-            onClick={() => { setSegId(s.id); setEscolhida(null) }}
-            className={`min-h-11 rounded-full border-2 px-5 font-semibold transition-colors duration-150 ${s.id === segId ? 'border-petroleo bg-petroleo text-white' : 'border-borda bg-white text-grafite hover:border-petroleo hover:text-petroleo'}`}
+            onClick={() => trocar(s.id)}
+            className={`min-h-11 rounded-full px-5 font-semibold transition-colors duration-150 ${s.id === segId ? 'bg-turquesa text-noite' : 'text-areia/85 ring-1 ring-borda-noite hover:bg-linho/10 hover:text-linho'}`}
           >
             {s.nome}
           </button>
         ))}
       </div>
 
-      <div id="painel-simulador" role="tabpanel" aria-labelledby={`aba-${segId}`} className="grid gap-6 lg:grid-cols-[1fr_1.15fr_0.95fr]">
-        {/* Perguntas */}
-        <div>
-          <p className="mb-4 text-titulo-3 font-bold text-petroleo-escuro">{seg.negocio}</p>
-          <p className="mb-2 text-sm font-semibold text-grafite-suave">Toque numa pergunta</p>
-          <ul className="space-y-2">
-            {seg.perguntas.map((p) => (
-              <li key={p.id}>
-                <button
-                  type="button"
-                  aria-pressed={escolhida?.id === p.id}
-                  onClick={() => setEscolhida(p)}
-                  className={`flex min-h-12 w-full items-center rounded-xl border-2 px-4 py-2 text-left transition-[border-color,background-color] duration-150 active:scale-[0.99] ${escolhida?.id === p.id ? 'border-petroleo bg-petroleo-claro text-petroleo-escuro' : 'border-borda bg-white hover:border-petroleo'}`}
-                >
-                  {p.pergunta}
-                </button>
-              </li>
-            ))}
-          </ul>
+      <div id="painel-simulador" role="tabpanel" aria-labelledby={`aba-${segId}`} className="grid items-start gap-8 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <div className="relative">
+          <div aria-hidden className="absolute inset-x-6 top-10 h-3/4 rounded-full bg-turquesa/25 blur-3xl" />
+          <p className="relative mb-3 text-center font-mono text-[0.7rem] uppercase tracking-wider text-turquesa-claro/75">Demonstração, com respostas prontas</p>
+          <div className="relative">
+            <TelaWhatsApp negocio={seg.negocio} hora={historico.at(-1)?.hora ?? '10:30'} status={respondendo ? 'digitando…' : 'online'} rodape={rodape} alturaConversa="h-[22rem]" rotulo={`Simulador de conversa com a Romana, ${seg.negocio}`}>
+              <div className="flex flex-col gap-1.5" aria-live="polite">
+                <EtiquetaDia>hoje</EtiquetaDia>
+                <BalaoWhatsApp lado="entrada" hora="10:30" quem="Romana">
+                  {`Oi! Sou a Romana, assistente virtual da ${seg.negocio.replace(' (exemplo)', '')}, e uso inteligência artificial. Como posso ajudar?`}
+                </BalaoWhatsApp>
+                <AnimatePresence initial={false}>
+                  {historico.map(({ p, hora }, i) => {
+                    const aindaDigitando = respondendo && i === historico.length - 1
+                    return (
+                      <motion.div key={`${p.id}-${i}`} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-1.5">
+                        <BalaoWhatsApp lado="saida" hora={hora} quem="Cliente">{p.pergunta}</BalaoWhatsApp>
+                        {aindaDigitando ? <Digitando /> : (
+                          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-1.5">
+                            <BalaoWhatsApp lado="entrada" hora={hora} quem="Romana">{p.resposta}</BalaoWhatsApp>
+                            {p.passaParaPessoa && <span className="self-center rounded-md bg-[#FFF3C4] px-2.5 py-1 text-[0.72rem] font-semibold text-[#6B5200]">Conversa passada para uma pessoa da equipe</span>}
+                          </motion.div>
+                        )}
+                      </motion.div>
+                    )
+                  })}
+                </AnimatePresence>
+              </div>
+            </TelaWhatsApp>
+          </div>
         </div>
 
-        {/* Conversa */}
-        <div className="flex min-h-[20rem] flex-col rounded-cartao border border-borda bg-[#ECE5DA] p-4" aria-live="polite">
-          <p className="mb-3 text-center text-xs font-semibold text-grafite-suave">Demonstração, com respostas prontas</p>
-          <AnimatePresence mode="wait">
-            {escolhida ? (
-              <motion.div key={escolhida.id} className="flex flex-1 flex-col gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-[#D9F2DF] px-3.5 py-2"><span className="sr-only">Cliente: </span>{escolhida.pergunta}</motion.p>
-                <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }} className="max-w-[90%] self-start rounded-2xl rounded-bl-sm bg-white px-3.5 py-2"><span className="sr-only">Romana: </span>{escolhida.resposta}</motion.p>
-                {escolhida.passaParaPessoa && (
-                  <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-auto self-center rounded-full bg-terracota-claro px-3 py-1 text-legenda font-semibold text-terracota-texto">Conversa passada para uma pessoa</motion.p>
-                )}
-              </motion.div>
+        <div className="vidro overflow-hidden rounded-2xl">
+          <div className="flex items-center gap-2 border-b border-turquesa/15 px-4 py-2.5">
+            <span aria-hidden className="flex gap-1.5"><span className="size-2.5 rounded-full bg-[#FF5F57]" /><span className="size-2.5 rounded-full bg-[#FEBC2E]" /><span className="size-2.5 rounded-full bg-[#28C840]" /></span>
+            <p className="ml-2 font-mono text-[0.72rem] text-turquesa-claro/80">nos bastidores · WhatsApp + n8n + IA</p>
+          </div>
+          <div className="px-5 py-5">
+            <p className="mb-4 text-legenda text-areia/75">O que o fluxo faria de verdade nessa conversa.</p>
+            {ultima && !respondendo ? (
+              <ol className="space-y-3">
+                {ultima.bastidores.map((b, i) => (
+                  <motion.li key={`${ultima.id}-${b.texto}`} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.25 }} className="flex items-start gap-3">
+                    <span className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full ${b.tipo === 'pessoa' || b.tipo === 'pausa' || b.tipo === 'consentimento' ? 'bg-terracota text-grafite' : 'bg-turquesa text-noite'}`}>{icones[b.tipo]}</span>
+                    <span className="text-legenda text-areia/90">{b.texto}</span>
+                  </motion.li>
+                ))}
+              </ol>
             ) : (
-              <motion.div key="vazio" className="grid flex-1 place-items-center text-center text-grafite-suave" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <div>
-                  <MessageSquareDashed aria-hidden className="mx-auto mb-2 size-8 text-cinza-linha" />
-                  <p>Escolha uma pergunta para ver a resposta.</p>
-                </div>
-              </motion.div>
+              <p className="rounded-lg border border-dashed border-turquesa/25 p-4 font-mono text-[0.8rem] text-areia/60">{respondendo ? 'processando a mensagem…' : 'os passos aparecem aqui quando você tocar numa pergunta'}<span className="animate-pulse">_</span></p>
             )}
-          </AnimatePresence>
-        </div>
-
-        {/* Bastidores */}
-        <div className="escuro rounded-cartao bg-noite p-5 text-areia">
-          <p className="mb-1 font-semibold text-linho">Nos bastidores</p>
-          <p className="mb-4 text-legenda text-areia/75">O que o fluxo WhatsApp + n8n + IA faria de verdade nessa conversa.</p>
-          {escolhida ? (
-            <ol className="space-y-3">
-              {escolhida.bastidores.map((b, i) => (
-                <motion.li key={b.texto} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 + i * 0.3 }} className="flex items-start gap-3">
-                  <span className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full ${b.tipo === 'pessoa' || b.tipo === 'pausa' || b.tipo === 'consentimento' ? 'bg-terracota text-grafite' : 'bg-petroleo text-linho'}`}>{icones[b.tipo]}</span>
-                  <span className="text-legenda">{b.texto}</span>
-                </motion.li>
-              ))}
-            </ol>
-          ) : (
-            <p className="rounded-lg border border-dashed border-areia/30 p-4 text-legenda text-areia/70">Os passos aparecem aqui quando você escolher uma pergunta.</p>
-          )}
+          </div>
         </div>
       </div>
     </Secao>

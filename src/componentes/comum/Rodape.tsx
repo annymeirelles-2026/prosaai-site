@@ -15,7 +15,7 @@ function IconeSpotify() {
 
 export function Rodape() {
   return (
-    <footer className="escuro bg-noite py-14 text-sm text-areia/75">
+    <footer className="escuro relative overflow-hidden bg-noite py-14 text-sm text-areia/75">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 md:grid-cols-3">
         <div>
           <p className="flex items-center gap-2.5 text-xl font-bold text-linho"><Marca claro />Prosa Aí</p>
@@ -40,7 +40,8 @@ export function Rodape() {
         </div>
         <div>
           <p className="font-semibold text-linho">Privacidade</p>
-          <p className="mt-2">Sem cookies, sem rastreadores e sem formulário. Detalhes em <a className="underline underline-offset-2 hover:text-linho" href="#seguranca">Segurança e privacidade</a> e na <a className="underline underline-offset-2 hover:text-linho" href="/privacidade/">política de privacidade</a>.</p>
+          <p className="mt-2">Sem cookies, sem rastreadores e sem formulário. Detalhes em <a className="underline underline-offset-2 hover:text-linho" href="/#seguranca">Segurança e privacidade</a> e na <a className="underline underline-offset-2 hover:text-linho" href="/privacidade/">política de privacidade</a>.</p>
+          <p className="mt-2">Para quem trabalha sozinho: <a className="underline underline-offset-2 hover:text-linho" href="/ferramentas/">ferramentas financeiras grátis</a>.</p>
           {config.email && <p className="mt-2">Contato: <a className="underline underline-offset-2 hover:text-linho" href={`mailto:${config.email}`}>{config.email}</a></p>}
         </div>
       </div>
