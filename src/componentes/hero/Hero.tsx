@@ -1,5 +1,4 @@
 import { Bot, Calculator, Clock3, HeartHandshake } from 'lucide-react'
-import { config } from '../../config'
 import { BotaoLink } from '../comum/Botao'
 import { BotaoContato } from '../comum/BotaoContato'
 import { DemoRamos } from './DemoRamos'
