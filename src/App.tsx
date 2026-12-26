@@ -1,22 +1,22 @@
 import { MotionConfig } from 'framer-motion'
-import { MapaArquitetura } from './componentes/arquitetura/MapaArquitetura'
 import { ChamadaFinal } from './componentes/ChamadaFinal'
 import { BotaoFlutuante } from './componentes/comum/BotaoFlutuante'
 import { Cabecalho } from './componentes/comum/Cabecalho'
 import { Rodape } from './componentes/comum/Rodape'
-import { Dor } from './componentes/Dor'
 import { Hero } from './componentes/hero/Hero'
 import { Pacote } from './componentes/Pacote'
 import { PainelRetorno } from './componentes/painel/PainelRetorno'
 import { Perguntas } from './componentes/Perguntas'
-import { Podcast } from './componentes/Podcast'
 import { RelatorioMes } from './componentes/RelatorioMes'
 import { Seguranca } from './componentes/Seguranca'
 import { SimuladorRomana } from './componentes/simulador/SimuladorRomana'
 import { ProvedorDiagnostico } from './contexto/Diagnostico'
 
-// Ordem da versão azul (dez/2026): conversa em WhatsApp no topo, depois o problema, o seu agente de IA, o simulador e os números.
-// As ferramentas financeiras saíram da página principal e ficam em /ferramentas/.
+// Ordem enxuta (26/12/2026): o que importa na frente.
+// 1. Romana atendendo  2. O que você recebe e como entra no ar  3. Simulador  4. Relatório do mês
+// 5. Quanto você perde  6. Segurança  7. Perguntas  8. Chamada final.
+// Saíram da página principal: ferramentas financeiras e planilhas, quadro da escala 6x1,
+// "como funciona por dentro" (n8n) e a seção do podcast (o podcast segue no rodapé).
 export default function App() {
   return (
     // reducedMotion="user": quem pede menos movimento no sistema vê a página sem animações
@@ -25,14 +25,11 @@ export default function App() {
         <Cabecalho />
         <main id="conteudo">
           <Hero />
-          <Dor />
           <Pacote />
           <SimuladorRomana />
           <RelatorioMes />
           <PainelRetorno />
-          <MapaArquitetura />
           <Seguranca />
-          <Podcast />
           <Perguntas />
           <ChamadaFinal />
         </main>

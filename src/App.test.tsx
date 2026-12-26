@@ -7,7 +7,7 @@ describe('página completa', () => {
   const html = renderToString(<App />)
 
   it('renderiza todas as seções', () => {
-    for (const id of ['inicio', 'dor', 'relatorio', 'painel', 'simulador', 'podcast', 'seu-agente', 'como-funciona', 'seguranca', 'perguntas', 'conversar']) {
+    for (const id of ['inicio', 'seu-agente', 'simulador', 'relatorio', 'painel', 'seguranca', 'perguntas', 'conversar']) {
       expect(html).toContain(`id="${id}"`)
     }
   })
@@ -18,10 +18,8 @@ describe('página completa', () => {
     expect(html).toContain('Demonstração')
     expect(html).toContain('nenhuma inteligência artificial é chamada nesta página')
   })
-  it('marca o relatório como exemplo e cita a lei com fonte oficial e o salário mínimo', () => {
+  it('marca o relatório como exemplo e cita o salário mínimo com fonte oficial', () => {
     expect(html).toContain('Exemplo com números inventados')
-    expect(html).toContain('42 horas semanais, sem redução de salário')
-    expect(html).toContain('emc141.htm')
     expect(html).toContain('R$ 1.621')
     expect(html).toContain('d12797.htm')
   })
@@ -51,14 +49,13 @@ describe('página completa', () => {
   it('perguntas frequentes pedidas estão na página', () => {
     for (const p of ['Mantenho o meu número de WhatsApp?', 'API oficial?', 'Quanto tempo leva a implantação?', 'Tem fidelidade?', 'falar com uma pessoa?', 'Como eu começo?', 'Quanto custa?']) expect(html).toContain(p)
   })
-  it('podcast com aviso de vozes de IA; o tocador do Spotify só carrega depois do toque', () => {
-    expect(html).toContain('Ouça a equipe')
-    expect(html).toContain('geradas por inteligência artificial')
+  it('o podcast fica só no rodapé e nada do Spotify carrega antes do toque', () => {
     expect(html).not.toContain('open.spotify.com/embed')
     expect(html).toContain('open.spotify.com/episode/1LZ6NaE899uVhQbyCDRC99')
   })
-  it('como funciona fala em cinco peças', () => {
-    expect(html).toContain('Cinco peças')
+  it('a página principal não leva às planilhas nem às ferramentas financeiras', () => {
+    expect(html).not.toMatch(/planilha|\/ferramentas\//i)
+    expect(html).not.toContain('em até 1 minuto')
   })
   it('não publica preço, prazo nem condição de fidelidade', () => {
     expect(html).toContain('A Romana te passa os valores na conversa')

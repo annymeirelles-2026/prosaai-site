@@ -9,13 +9,13 @@ const nuncaPede = [
 
 const site = [
   { icone: Cookie, titulo: 'Sem cookies e sem rastreadores', texto: 'Este site não usa ferramentas de análise, anúncios nem pixels de terceiros, e as fontes ficam no próprio site. O vídeo e o podcast só carregam do YouTube e do Spotify se você tocar neles; a partir daí, valem as regras desses serviços.' },
-  { icone: Lock, titulo: 'Nada do que você digita é guardado', texto: 'Os números do painel e das ferramentas ficam só nesta página. Ao fechar a aba, somem. Não existe formulário nem banco de dados por trás.' },
+  { icone: Lock, titulo: 'Nada do que você digita é guardado', texto: 'Os números do painel ficam só nesta página. Ao fechar a aba, somem. Não existe formulário nem banco de dados por trás.' },
   { icone: FileDown, titulo: 'O diagnóstico é seu', texto: 'O arquivo .csv é montado no seu navegador. Os botões de contato só abrem uma mensagem pronta, e quem decide enviar é você.' },
 ]
 
 export function Seguranca() {
   return (
-    <Secao id="seguranca" chamada={{ pergunta: 'Ficou alguma dúvida sobre os dados?', origem: 'seguranca' }} titulo="Segurança e privacidade, por escrito." texto={<p>Quem entrega as conversas dos clientes precisa saber exatamente o que acontece com elas. Por isso estas regras valem para a Romana e para este site.</p>}>
+    <Secao id="seguranca" titulo="Segurança e privacidade, por escrito." texto={<p>Quem entrega as conversas dos clientes precisa saber exatamente o que acontece com elas. Por isso estas regras valem para a Romana e para este site.</p>}>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="rounded-cartao bg-noite p-7 text-linho escuro">
           <Ban aria-hidden className="mb-4 size-7 text-terracota" />

@@ -36,12 +36,11 @@ export function Rodape() {
         </div>
         <div>
           <p className="font-semibold text-linho">Sobre os números deste site</p>
-          <p className="mt-2">O painel e as ferramentas mostram estimativas feitas com suposições que você pode ajustar. Não é promessa de resultado. Conversas, relatório e negócios mostrados são exemplos inventados.</p>
+          <p className="mt-2">O painel mostra estimativas feitas com suposições que você pode ajustar. Não é promessa de resultado. Conversas, relatório e negócios mostrados são exemplos inventados.</p>
         </div>
         <div>
           <p className="font-semibold text-linho">Privacidade</p>
           <p className="mt-2">Sem cookies, sem rastreadores e sem formulário. Detalhes em <a className="underline underline-offset-2 hover:text-linho" href="/#seguranca">Segurança e privacidade</a> e na <a className="underline underline-offset-2 hover:text-linho" href="/privacidade/">política de privacidade</a>.</p>
-          <p className="mt-2">Para quem trabalha sozinho: <a className="underline underline-offset-2 hover:text-linho" href="/ferramentas/">ferramentas financeiras grátis</a>.</p>
           {config.email && <p className="mt-2">Contato: <a className="underline underline-offset-2 hover:text-linho" href={`mailto:${config.email}`}>{config.email}</a></p>}
         </div>
       </div>

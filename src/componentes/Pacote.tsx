@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, CheckCircle2, GraduationCap, MessageCircle, Wallet } from 'lucide-react'
+import { BarChart3, CheckCircle2, GraduationCap, MessageCircle } from 'lucide-react'
 import { AvatarRomana } from './comum/AvatarRomana'
 import { BotaoContato } from './comum/BotaoContato'
 import { Secao } from './comum/Secao'
@@ -7,7 +7,6 @@ const itens = [
   { icone: MessageCircle, titulo: 'Atendente no seu WhatsApp', texto: 'A Romana, com o jeito do seu negócio: responde, marca, confirma, lembra e chama você quando precisa de uma pessoa.' },
   { icone: BarChart3, titulo: 'Relatório todo mês', texto: 'Conversas atendidas, quantas chegaram fora do horário, o que mais perguntaram e a nota de quem respondeu a pesquisa.' },
   { icone: GraduationCap, titulo: 'Treinamento de atendimento', texto: 'Um treino curto para você e sua equipe atenderem melhor os casos que a Romana passa para vocês.' },
-  { icone: Wallet, titulo: 'Ferramentas financeiras', texto: 'Preço do serviço e caixa do mês, para o atendimento virar lucro de verdade.', link: { href: '/ferramentas/', texto: 'Experimentar grátis' } },
 ]
 
 const passos = [
@@ -30,7 +29,7 @@ export function Pacote() {
       id="seu-agente"
       rotulo="seu agente de IA"
       titulo="Seu agente de IA no WhatsApp."
-      texto={<p>Não é só um robô ligado no WhatsApp. É uma atendente virtual treinada com o jeito do seu negócio, para quem faz tudo sozinho ou com uma equipe pequena.</p>}
+      texto={<p>Você é a recepção, o caixa e o atendimento ao mesmo tempo. A Romana assume o que se repete no WhatsApp e devolve para você o que precisa de você. Não é só um robô: é uma atendente virtual treinada com o jeito do seu negócio.</p>}
     >
       <div className="mb-8 flex flex-col items-center gap-5 overflow-hidden rounded-cartao bg-gradient-to-br from-noite via-noite-2 to-petroleo-escuro p-6 text-linho sm:flex-row sm:p-8">
         <div className="relative shrink-0">
@@ -44,14 +43,13 @@ export function Pacote() {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {itens.map(({ icone: Icone, titulo, texto, link }) => (
+      <div className="grid gap-5 md:grid-cols-3">
+        {itens.map(({ icone: Icone, titulo, texto }) => (
           <div key={titulo} className="group relative overflow-hidden rounded-cartao border border-borda bg-white p-6 shadow-[0_1px_2px_rgb(4_29_51/0.04)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgb(10_92_142/0.45)]">
             <div aria-hidden className="absolute -right-10 -top-10 size-32 rounded-full bg-gradient-to-br from-turquesa/20 to-petroleo/5 transition-transform duration-300 group-hover:scale-110" />
             <span className="relative grid size-12 place-items-center rounded-xl bg-gradient-to-br from-petroleo to-noite text-linho shadow-[0_8px_20px_-8px_rgb(10_92_142/0.7)]"><Icone aria-hidden className="size-6" /></span>
             <h3 className="relative mt-5 text-titulo-3 font-bold text-petroleo-escuro">{titulo}</h3>
             <p className="relative mt-2 text-grafite-suave">{texto}</p>
-            {link && <a href={link.href} className="relative mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-petroleo underline-offset-4 hover:underline">{link.texto}<ArrowRight aria-hidden className="size-4" /></a>}
           </div>
         ))}
       </div>

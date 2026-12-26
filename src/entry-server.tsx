@@ -20,7 +20,7 @@ export function dadosEstruturados(): object[] {
       '@type': 'ProfessionalService',
       name: 'Prosa Aí',
       url: config.site,
-      description: 'Agentes de inteligência artificial no WhatsApp para pequenos negócios da Região dos Lagos (pousadas, salões e clínicas), com relatório mensal, ferramentas financeiras e treinamento de atendimento.',
+      description: 'Agentes de inteligência artificial no WhatsApp para pequenos negócios da Região dos Lagos (pousadas, salões e clínicas), com relatório mensal e treinamento de atendimento.',
       areaServed: ['Cabo Frio', 'Arraial do Cabo', 'Armação dos Búzios'].map((name) => ({ '@type': 'City', name })),
       knowsLanguage: 'pt-BR',
       ...(config.email ? { email: config.email } : {}),

@@ -56,7 +56,7 @@ export function Hero() {
             Você fecha às 18h. <span className="texto-brilho">O seu WhatsApp continua atendendo.</span>
           </h1>
           <p className="mt-5 max-w-[54ch] text-[1.06rem] leading-relaxed text-areia/85 sm:mt-7 sm:text-destaque">
-            A Romana responde preço, horário e disponibilidade em até 1 minuto, marca, confirma e lembra o cliente na véspera. Quando o assunto pede uma pessoa, ela chama você.
+            A Romana responde preço, horário e disponibilidade a qualquer hora, marca, confirma e lembra o cliente na véspera. Quando o assunto pede uma pessoa, ela chama você.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <BotaoContato origem="topo" comDiagnostico={false} className="max-[380px]:px-4" />
