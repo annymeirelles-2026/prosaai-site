@@ -1,5 +1,5 @@
-import { PlayCircle } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { Volume2, VolumeX } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { config } from '../config'
 import { BotaoContato } from './comum/BotaoContato'
 import { useRevelar } from '../lib/useRevelar'
@@ -12,12 +12,28 @@ const passos = [
 
 /** Vídeo da Prosa Aí numa moldura de celular. Só carrega quando a pessoa toca no play. */
 export function VideoComoFunciona() {
-  const [tocando, setTocando] = useState(false)
+  const [comSom, setComSom] = useState(false)
   const video = useRef<HTMLVideoElement>(null)
   const refTexto = useRevelar<HTMLDivElement>()
   const refVideo = useRevelar<HTMLDivElement>()
+  // Quem pediu menos movimento no sistema não vê o vídeo começar sozinho
+  // Toca sozinho, sem som, quando aparece na tela, e pausa quando sai (a página abre leve).
+  useEffect(() => {
+    const v = video.current
+    if (!v || typeof IntersectionObserver === 'undefined') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const obs = new IntersectionObserver(([i]) => { if (i.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: 0.35 })
+    obs.observe(v)
+    return () => obs.disconnect()
+  }, [])
   if (!config.video.mp4) return null
-  const tocar = () => { setTocando(true); requestAnimationFrame(() => video.current?.play().catch(() => {})) }
+  const alternarSom = () => {
+    const v = video.current
+    if (!v) return
+    v.muted = comSom
+    if (!comSom) { v.currentTime = 0; v.play().catch(() => {}) }
+    setComSom(!comSom)
+  }
   return (
     <section id="video" aria-labelledby="video-titulo" className="escuro relative overflow-hidden bg-noite pb-20 pt-6 text-linho md:pb-28">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-20 size-[30rem] rounded-full bg-petroleo/30 blur-3xl" />
@@ -43,20 +59,11 @@ export function VideoComoFunciona() {
         <div ref={refVideo} className="mx-auto w-full max-w-[19rem]">
           <div className="relative rounded-[2.6rem] bg-[#0B1520] p-2.5 shadow-[0_40px_80px_-30px_rgb(43_200_218/0.45)] ring-1 ring-turquesa/25">
             <div className="relative aspect-[9/16] overflow-hidden rounded-[2.1rem] bg-noite-2">
-              {tocando ? (
-                <video ref={video} src={config.video.mp4} poster="/video/capa-video.jpg" controls playsInline preload="metadata" className="size-full object-cover">
-                  <track kind="captions" />
-                </video>
-              ) : (
-                <button type="button" onClick={tocar} className="group absolute inset-0 grid place-items-center" aria-label="Tocar o vídeo: como a Prosa Aí funciona, 2 minutos">
-                  <img src="/video/capa-video.jpg" alt="" width={720} height={1280} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-noite/80 via-noite/10 to-transparent" />
-                  <span className="relative grid size-20 place-items-center rounded-full bg-turquesa text-noite shadow-[0_0_0_10px_rgb(43_200_218/0.25)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
-                    <PlayCircle aria-hidden className="size-10" />
-                  </span>
-                  <span className="absolute inset-x-0 bottom-5 text-center text-sm font-semibold text-linho">Tocar · 2 min</span>
-                </button>
-              )}
+              <video ref={video} src={config.video.mp4} poster="/video/capa-video.jpg" muted loop playsInline preload="none" controls={comSom} aria-label="Vídeo: como a Prosa Aí funciona, a história do Seu Zé" className="size-full object-cover" />
+              <button type="button" onClick={alternarSom} className="absolute left-1/2 top-4 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-noite/80 px-4 text-sm font-semibold text-linho ring-1 ring-turquesa/40 backdrop-blur transition-colors hover:bg-noite focus-visible:outline-turquesa" aria-pressed={comSom}>
+                {comSom ? <VolumeX aria-hidden className="size-4" /> : <Volume2 aria-hidden className="size-4" />}
+                {comSom ? 'Tirar o som' : 'Ouvir do começo'}
+              </button>
             </div>
           </div>
           <p className="mt-4 text-center text-legenda text-areia/65">Personagens e pousada são inventados. A narração usa voz criada com inteligência artificial.</p>
