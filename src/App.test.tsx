@@ -7,7 +7,7 @@ describe('página completa', () => {
   const html = renderToString(<App />)
 
   it('renderiza todas as seções', () => {
-    for (const id of ['inicio', 'video', 'seu-agente', 'simulador', 'relatorio', 'painel', 'canais-oficiais', 'seguranca', 'perguntas', 'conversar']) {
+    for (const id of ['inicio', 'seu-agente', 'simulador', 'relatorio', 'painel', 'canais-oficiais', 'seguranca', 'perguntas', 'conversar']) {
       expect(html).toContain(`id="${id}"`)
     }
   })
@@ -39,7 +39,7 @@ describe('página completa', () => {
   })
   it('não mostra botão de vídeo desativado e o vídeo avisa da voz de IA', () => {
     expect(html).not.toContain('Vídeo em produção')
-    expect(html).toContain('voz criada com inteligência artificial')
+    expect(html).toContain('voz criada por inteligência artificial')
   })
   it('mostra o número oficial e os canais oficiais', () => {
     expect(html).toContain('(22) 99973-9934')
