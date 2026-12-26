@@ -18,7 +18,7 @@ export const config = {
    */
   video: {
     youtubeId: '',
-    mp4: '',
+    mp4: '/video/como-a-prosa-ai-funciona.mp4',
   },
 
   /**
@@ -46,7 +46,7 @@ export const config = {
   /**
    * Endereço oficial do site, usado no Google (endereço canônico e mapa do site).
    */
-  site: 'https://www.prosaai.app.br/',
+  site: 'https://prosaai.app.br/',
 
   /**
    * Piloto fechado: enquanto true, os botões convidam para a lista de espera do piloto

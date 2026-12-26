@@ -7,7 +7,7 @@ describe('página completa', () => {
   const html = renderToString(<App />)
 
   it('renderiza todas as seções', () => {
-    for (const id of ['inicio', 'seu-agente', 'simulador', 'relatorio', 'painel', 'seguranca', 'perguntas', 'conversar']) {
+    for (const id of ['inicio', 'video', 'seu-agente', 'simulador', 'relatorio', 'painel', 'canais-oficiais', 'seguranca', 'perguntas', 'conversar']) {
       expect(html).toContain(`id="${id}"`)
     }
   })
@@ -37,8 +37,14 @@ describe('página completa', () => {
     expect(html).toContain('https://www.instagram.com/prosa_ai/')
     expect(html).toContain('https://www.youtube.com/@prosaaibr')
   })
-  it('não mostra botão de vídeo desativado', () => {
+  it('não mostra botão de vídeo desativado e o vídeo avisa da voz de IA', () => {
     expect(html).not.toContain('Vídeo em produção')
+    expect(html).toContain('voz criada com inteligência artificial')
+  })
+  it('mostra o número oficial e os canais oficiais', () => {
+    expect(html).toContain('(22) 99973-9934')
+    expect(html).toContain('Como saber que é a Prosa Aí de verdade')
+    expect(html).toContain('Cabo Frio')
   })
   it('convida para conversar com a Romana e explica para que serve o contato', () => {
     expect(html).toContain('Converse com a Romana')

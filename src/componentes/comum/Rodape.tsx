@@ -44,7 +44,7 @@ export function Rodape() {
           {config.email && <p className="mt-2">Contato: <a className="underline underline-offset-2 hover:text-linho" href={`mailto:${config.email}`}>{config.email}</a></p>}
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-6xl px-5 text-areia/55 sm:px-8">© {new Date().getFullYear()} Prosa Aí</p>
+      <p className="mx-auto mt-12 max-w-6xl px-5 text-areia/55 sm:px-8">© {new Date().getFullYear()} Prosa Aí · Feito em Cabo Frio, Região dos Lagos, RJ</p>
     </footer>
   )
 }

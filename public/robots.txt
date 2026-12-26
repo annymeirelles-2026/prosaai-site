@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.prosaai.app.br/sitemap.xml
+Sitemap: https://prosaai.app.br/sitemap.xml
