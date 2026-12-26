@@ -5,17 +5,12 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/ferramentas",
+      "source": "/ferramentas(/.*)?",
       "destination": "/",
       "permanent": false
     },
     {
-      "source": "/ferramentas/:caminho*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/planilhas/:caminho*",
+      "source": "/planilhas(/.*)?",
       "destination": "/",
       "permanent": false
     },
