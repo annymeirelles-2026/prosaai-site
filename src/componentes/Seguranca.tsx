@@ -8,7 +8,7 @@ const nuncaPede = [
 ]
 
 const site = [
-  { icone: Cookie, titulo: 'Sem cookies e sem rastreadores', texto: 'Este site não usa ferramentas de análise, anúncios nem pixels de terceiros, e as fontes ficam no próprio site. O vídeo e o podcast só carregam do YouTube e do Spotify se você tocar neles; a partir daí, valem as regras desses serviços.' },
+  { icone: Cookie, titulo: 'Sem cookies e sem rastreadores', texto: 'Este site não usa ferramentas de análise, anúncios nem pixels de terceiros, e as fontes ficam no próprio site. O vídeo fica no próprio site. O podcast abre no Spotify só se você tocar no link; a partir daí, valem as regras do Spotify.' },
   { icone: Lock, titulo: 'Nada do que você digita é guardado', texto: 'Os números do painel ficam só nesta página. Ao fechar a aba, somem. Não existe formulário nem banco de dados por trás.' },
   { icone: FileDown, titulo: 'O diagnóstico é seu', texto: 'O arquivo .csv é montado no seu navegador. Os botões de contato só abrem uma mensagem pronta, e quem decide enviar é você.' },
 ]
@@ -63,7 +63,7 @@ export function Seguranca() {
           </div>
         ))}
       </div>
-      <p className="mt-6 text-sm text-grafite-suave">O vídeo (YouTube, em modo de privacidade reforçada) e o episódio do podcast (Spotify) só carregam depois que você toca neles. Se você escrever para entrar na lista de espera, seu nome, o do seu negócio e o seu contato servem só para isso e são apagados quando você pedir.</p>
+      <p className="mt-6 text-sm text-grafite-suave">O vídeo fica no próprio site, sem nada de fora. Se você escrever para entrar na lista de espera, seu nome, o do seu negócio e o seu contato servem só para isso e são apagados quando você pedir.</p>
     </Secao>
   )
 }
