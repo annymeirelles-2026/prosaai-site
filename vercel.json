@@ -5,6 +5,21 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/ferramentas",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ferramentas/:caminho*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/planilhas/:caminho*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/romana-ig",
       "destination": "https://wa.me/5522999739934?text=Oi%2C%20Romana%21%20Vim%20pelo%20Instagram%20da%20Prosa%20A%C3%AD%20e%20quero%20entender%20como%20funciona%20para%20o%20meu%20neg%C3%B3cio.",
       "permanent": false

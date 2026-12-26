@@ -6,7 +6,7 @@ Página única em React + TypeScript + Vite + Tailwind CSS, com Framer Motion (a
 1. Instale o Node.js 22 (nodejs.org, versão LTS).
 2. Abra o terminal nesta pasta e rode `npm install` (uma vez só).
 3. `npm run dev` abre a página em http://localhost:5173 e atualiza sozinha quando você salva um arquivo.
-4. `npm test` roda os 44 testes (fórmulas, contraste das cores e a página completa: lei com fonte oficial, piloto fechado, perguntas frequentes, podcast, nenhum rastreador).
+4. `npm test` roda os 38 testes (fórmulas, contraste das cores e a página completa: lei com fonte oficial, piloto fechado, perguntas frequentes, podcast, nenhum rastreador).
 5. `npm run build` gera a pasta `dist`, que é o site pronto, já com o texto da página montado dentro do HTML (pré-renderização, feita por `scripts/prerender.mjs`).
 
 ## O que você edita no dia a dia
@@ -18,8 +18,6 @@ Só o arquivo `src/config.ts`: número do WhatsApp, vídeo de demonstração, re
 - `src/dados/simulador.ts`: perguntas e respostas do simulador da Romana.
 - `src/dados/perguntas.ts`: perguntas frequentes (o mesmo texto vai para a página e para o Google).
 - `src/dados/relatorio.ts`: números inventados do relatório de exemplo.
-- `src/lib/financas.ts`: contas do preço do serviço e do caixa do mês.
-- `public/planilhas/`: as três planilhas para baixar.
 - `src/index.css`: cores, fontes e escala de tamanhos.
 - `vercel.json`: cabeçalhos de segurança e cache para a Vercel.
 
